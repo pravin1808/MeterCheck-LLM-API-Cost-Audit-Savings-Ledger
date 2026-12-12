@@ -12,7 +12,7 @@ For full verification (ESLint + TypeScript type-check + Vitest):
 npm run lint && npm run typecheck && npm test
 ```
 
-## Test Coverage Breakdown (13 tests across 2 files)
+## Test Coverage Breakdown (17 tests across 4 files)
 
 ### 1. Deterministic Cost Engine (`src/lib/cost-engine/engine.test.ts` — 8 tests)
 1. **Six-provider catalog completeness:** Verifies OpenAI, Anthropic, Google (Gemini), Mistral, DeepSeek, and Fireworks AI (hosted open-weight) each expose flagship, mid-tier, and smallest models.
@@ -30,3 +30,11 @@ npm run lint && npm run typecheck && npm test
 3. **Malformed JSON fallback:** Confirms invalid JSON returns `{ ok: false, errorCode: "invalid_json" }` without throwing so the UI falls back to manual mode.
 4. **Schema rejection on hallucinated models & bounds:** Confirms unknown `currentModelId`, negative `requestsPerMonth`, or `repeatedPrefixShare > 1` return `schema_mismatch`.
 5. **Input length guardrail:** Confirms user prompts exceeding `1,500` characters are rejected before calling the LLM API.
+
+### 3. Intake Abuse Protection & Daily Spend Cap (`src/lib/intake/guardrails.test.ts` — 2 tests)
+1. **Per-IP burst and hourly rate limiting:** Verifies burst (`3/min`) and hourly (`12/hr`) caps reject abusive traffic per IP without blocking other visitors.
+2. **Hard daily spend cap (< $5/day):** Verifies `LLM_DAILY_SPEND_CAP_USD` clamps strictly below `$5/day`, blocks new calls once exhausted, reconciles actual cost, and resets on a new UTC day.
+
+### 4. Intake API Route Behavior (`src/app/api/intake/route.test.ts` — 2 tests)
+1. **AI-off manual fallback:** Confirms `POST /api/intake` returns HTTP `503` with `fallbackToManual: true` and `errorCode: "ai_unavailable"` when no LLM API key is configured.
+2. **Invalid payload rejection:** Confirms short or malformed requests fail cleanly with HTTP `400`.

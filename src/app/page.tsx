@@ -1,5 +1,6 @@
 import { MODEL_CATALOG, PROVIDER_LABELS } from "@/lib/cost-engine";
 import type { ProviderId } from "@/lib/cost-engine";
+import { MeterCheckWorkspace } from "@/components/MeterCheckWorkspace";
 
 const PROVIDERS: ProviderId[] = [
   "openai",
@@ -14,40 +15,54 @@ export default function HomePage() {
   return (
     <div className="min-h-screen">
       <header className="border-b border-[#E4E4E7] bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-baseline gap-3">
             <span className="font-mono text-base font-semibold tracking-tight text-[#09090B]">
               MeterCheck
             </span>
             <span className="text-xs text-[#52525B]">
-              by Meterline · LLM Cost Audit
+              by Meterline · LLM API Cost Audit
             </span>
           </div>
-          <span className="border border-[#E4E4E7] bg-[#FAFAF9] px-2.5 py-1 font-mono text-xs text-[#52525B]">
-            Pricing verified 2026-12-12
-          </span>
+          <nav
+            aria-label="Primary navigation"
+            className="flex items-center gap-4 text-xs text-[#52525B]"
+          >
+            <a href="#calculator" className="hover:text-[#09090B]">
+              Audit Tool
+            </a>
+            <a href="#catalog-heading" className="hover:text-[#09090B]">
+              Pricing Catalog
+            </a>
+            <span className="hidden border border-[#E4E4E7] bg-[#FAFAF9] px-2.5 py-1 font-mono text-xs text-[#52525B] sm:inline">
+              Verified 2026-12-12
+            </span>
+          </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
         <section className="border border-[#E4E4E7] bg-white p-6 sm:p-8">
           <p className="font-mono text-xs uppercase tracking-wider text-[#065F46]">
-            Zero-login LLM Spend Audit
+            Free LLM Spend Audit · No Login Required
           </p>
           <h1 className="mt-2 max-w-2xl text-2xl font-semibold tracking-tight text-[#09090B] sm:text-3xl">
-            Stop paying frontier rates for routine LLM calls.
+            Cut your LLM API bill with verifiable math.
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#52525B]">
-            Describe your workload or enter volumes manually. MeterCheck runs
-            deterministic pricing math across model tiers, prompt caching,
-            24-hour batching, routing, and committed capacity—without
-            double-counting savings.
+            Audit every workload line across six providers—model tiers, prompt
+            caching, 24-hour batching, complexity routing, and committed
+            capacity—with zero double-counting.
           </p>
         </section>
 
+        <div id="calculator">
+          <MeterCheckWorkspace />
+        </div>
+
         <section
           aria-labelledby="catalog-heading"
-          className="mt-6 border border-[#E4E4E7] bg-white"
+          className="border border-[#E4E4E7] bg-white"
         >
           <div className="flex items-center justify-between border-b border-[#E4E4E7] px-5 py-3.5">
             <h2
@@ -57,7 +72,7 @@ export default function HomePage() {
               Supported Pricing Catalog ({MODEL_CATALOG.length} verified models)
             </h2>
             <span className="font-mono text-xs text-[#52525B]">
-              USD / 1M tokens
+              USD / 1M tokens (input / output)
             </span>
           </div>
 

@@ -1,15 +1,5 @@
-import { MODEL_CATALOG, PROVIDER_LABELS } from "@/lib/cost-engine";
-import type { ProviderId } from "@/lib/cost-engine";
+import { MODEL_CATALOG } from "@/lib/cost-engine";
 import { MeterCheckWorkspace } from "@/components/MeterCheckWorkspace";
-
-const PROVIDERS: ProviderId[] = [
-  "openai",
-  "anthropic",
-  "google",
-  "mistral",
-  "deepseek",
-  "fireworks",
-];
 
 export default function HomePage() {
   return (
@@ -32,7 +22,7 @@ export default function HomePage() {
               Audit Tool
             </a>
             <a href="#catalog-heading" className="hover:text-[#09090B]">
-              Pricing Catalog
+              Pricing Ledger
             </a>
             <span className="hidden border border-[#E4E4E7] bg-[#FAFAF9] px-2.5 py-1 font-mono text-xs text-[#52525B] sm:inline">
               Verified 2026-12-12
@@ -42,75 +32,153 @@ export default function HomePage() {
       </header>
 
       <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
-        <section className="border border-[#E4E4E7] bg-white p-6 sm:p-8">
-          <p className="font-mono text-xs uppercase tracking-wider text-[#065F46]">
-            Free LLM Spend Audit · No Login Required
-          </p>
-          <h1 className="mt-2 max-w-2xl text-2xl font-semibold tracking-tight text-[#09090B] sm:text-3xl">
-            Cut your LLM API bill with verifiable math.
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#52525B]">
-            Audit every workload line across six providers—model tiers, prompt
-            caching, 24-hour batching, complexity routing, and committed
-            capacity—with zero double-counting.
-          </p>
+        {/* Editorial Hero + Deterministic Spec Strip */}
+        <section className="grid border border-[#E4E4E7] bg-white lg:grid-cols-3">
+          <div className="p-6 sm:p-8 lg:col-span-2">
+            <p className="font-mono text-xs uppercase tracking-wider text-[#065F46]">
+              Zero-Login LLM Spend Audit
+            </p>
+            <h1 className="mt-2 max-w-xl text-2xl font-semibold tracking-tight text-[#09090B] sm:text-3xl">
+              Cut your LLM API bill with verifiable math.
+            </h1>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#52525B]">
+              Stop routing every prompt to flagship frontier endpoints. Measure
+              exact monthly savings across model downgrades, prompt caching,
+              24-hour batching, complexity routing, and committed capacity.
+            </p>
+          </div>
+
+          <aside
+            aria-label="Audit methodology summary"
+            className="border-t border-[#E4E4E7] bg-[#FAFAF9] p-6 font-mono text-xs lg:border-l lg:border-t-0"
+          >
+            <p className="font-semibold uppercase tracking-wider text-[#09090B]">
+              Audit Guarantees
+            </p>
+            <dl className="mt-3 space-y-2.5 text-[#52525B]">
+              <div className="flex justify-between gap-2 border-b border-[#E4E4E7] pb-1.5">
+                <dt>Providers / Models</dt>
+                <dd className="font-semibold text-[#09090B]">
+                  6 / {MODEL_CATALOG.length}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-2 border-b border-[#E4E4E7] pb-1.5">
+                <dt>Pricing Source</dt>
+                <dd className="font-semibold text-[#09090B]">Official APIs</dd>
+              </div>
+              <div className="flex justify-between gap-2 border-b border-[#E4E4E7] pb-1.5">
+                <dt>Double-Counting</dt>
+                <dd className="font-semibold text-[#065F46]">Zero (Sequential)</dd>
+              </div>
+              <div className="flex justify-between gap-2">
+                <dt>AI in Cost Math</dt>
+                <dd className="font-semibold text-[#09090B]">None (Pure TS)</dd>
+              </div>
+            </dl>
+          </aside>
         </section>
 
         <div id="calculator">
           <MeterCheckWorkspace />
         </div>
 
+        {/* Full Reference Pricing Ledger */}
         <section
           aria-labelledby="catalog-heading"
           className="border border-[#E4E4E7] bg-white"
         >
-          <div className="flex items-center justify-between border-b border-[#E4E4E7] px-5 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4E7] bg-[#FAFAF9] px-5 py-3.5">
             <h2
               id="catalog-heading"
               className="text-sm font-semibold text-[#09090B]"
             >
-              Supported Pricing Catalog ({MODEL_CATALOG.length} verified models)
+              Verified Pricing Ledger ({MODEL_CATALOG.length} models across 6
+              providers)
             </h2>
             <span className="font-mono text-xs text-[#52525B]">
-              USD / 1M tokens (input / output)
+              USD per 1M tokens · Checked 2026-12-12
             </span>
           </div>
 
-          <div className="grid divide-y divide-[#E4E4E7] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-            {PROVIDERS.map((provider, index) => {
-              const models = MODEL_CATALOG.filter(
-                (m) => m.provider === provider,
-              );
-              const needsTopBorder = index >= 2;
-              return (
-                <div
-                  key={provider}
-                  className={`p-5 ${needsTopBorder ? "sm:border-t sm:border-[#E4E4E7]" : ""}`}
-                >
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wide text-[#52525B]">
-                    {PROVIDER_LABELS[provider]}
-                  </h3>
-                  <ul className="mt-3 space-y-2">
-                    {models.map((m) => (
-                      <li
-                        key={m.id}
-                        className="flex items-baseline justify-between gap-2 text-sm"
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-xs">
+              <thead>
+                <tr className="border-b border-[#E4E4E7] bg-white font-mono text-[#52525B]">
+                  <th className="px-5 py-2.5 font-medium">Provider</th>
+                  <th className="px-3 py-2.5 font-medium">Model</th>
+                  <th className="px-3 py-2.5 font-medium">Tier</th>
+                  <th className="px-3 py-2.5 text-right font-medium">
+                    Input / 1M
+                  </th>
+                  <th className="px-3 py-2.5 text-right font-medium">
+                    Output / 1M
+                  </th>
+                  <th className="px-3 py-2.5 text-right font-medium">
+                    Cache Read
+                  </th>
+                  <th className="px-3 py-2.5 text-right font-medium">
+                    Batch Off
+                  </th>
+                  <th className="px-5 py-2.5 text-right font-medium">Source</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E4E4E7]">
+                {MODEL_CATALOG.map((model) => (
+                  <tr key={model.id} className="hover:bg-[#FAFAF9]">
+                    <td className="px-5 py-2.5 text-[#52525B]">
+                      {model.providerLabel}
+                    </td>
+                    <td className="px-3 py-2.5 font-medium text-[#09090B]">
+                      {model.name}
+                    </td>
+                    <td className="px-3 py-2.5 font-mono uppercase text-[#52525B]">
+                      {model.sizeTier}
+                    </td>
+                    <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[#09090B]">
+                      ${model.inputPer1M.toFixed(2)}
+                    </td>
+                    <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[#09090B]">
+                      ${model.outputPer1M.toFixed(2)}
+                    </td>
+                    <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[#52525B]">
+                      {model.cachedReadPer1M !== null
+                        ? `$${model.cachedReadPer1M.toFixed(3).replace(/0$/, "")}`
+                        : "—"}
+                    </td>
+                    <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[#52525B]">
+                      {model.batchDiscount > 0
+                        ? `${Math.round(model.batchDiscount * 100)}%`
+                        : "—"}
+                    </td>
+                    <td className="px-5 py-2.5 text-right font-mono">
+                      <a
+                        href={model.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[#065F46] underline underline-offset-2 hover:text-[#09090B]"
                       >
-                        <span className="font-medium text-[#09090B]">
-                          {m.name}
-                        </span>
-                        <span className="font-mono text-xs tabular-nums text-[#52525B]">
-                          ${m.inputPer1M.toFixed(2)} / ${m.outputPer1M.toFixed(2)}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
+                        Docs ↗
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
       </main>
+
+      <footer className="border-t border-[#E4E4E7] bg-white">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-4 font-mono text-xs text-[#52525B] sm:px-6">
+          <span>
+            MeterCheck · Built for Meterline (fictional assignment company)
+          </span>
+          <span>
+            Form drafts stay in your browser unless you explicitly save a
+            report.
+          </span>
+        </div>
+      </footer>
     </div>
   );
 }

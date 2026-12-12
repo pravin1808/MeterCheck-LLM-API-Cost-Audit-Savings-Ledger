@@ -36,6 +36,19 @@ const QUALITY_OPTIONS: Array<{
   { value: "cheapest_that_works", label: "Cheapest that works" },
 ];
 
+const VOLUME_PRESETS = [
+  { label: "10k", value: 10_000 },
+  { label: "50k", value: 50_000 },
+  { label: "200k", value: 200_000 },
+  { label: "1M", value: 1_000_000 },
+];
+
+const TOKEN_PRESETS = [
+  { label: "Short (500/150)", inTokens: 500, outTokens: 150 },
+  { label: "Chat (2k/350)", inTokens: 2_000, outTokens: 350 },
+  { label: "RAG (6k/450)", inTokens: 6_000, outTokens: 450 },
+];
+
 interface EditableWorkloadLine extends WorkloadLineInput {
   inferredFields: InferredFieldName[];
 }
@@ -75,32 +88,75 @@ const DEFAULT_LINES: EditableWorkloadLine[] = [
   },
 ];
 
-const SAMPLE_PLAIN_ENGLISH =
-  "We run a customer support bot on GPT-4-class models doing about 40k chats a month with a long system prompt, plus a nightly job that tags 200k support tickets.";
-
-function createBlankLine(index: number): EditableWorkloadLine {
-  return {
-    id: `line-${Date.now()}-${index}`,
-    label: `Workload Line ${index}`,
-    currentModelId: "gpt-6.2-sol",
-    requestsPerMonth: 25_000,
-    avgInputTokens: 1_500,
-    avgOutputTokens: 300,
-    taskType: "chat",
-    qualityRequirement: "good_enough",
-    repeatedPrefixShare: 0.5,
-    batchEligibleShare: 0,
-    inferredFields: [],
-  };
-}
-
-function InferredBadge() {
-  return (
-    <span className="ml-1.5 border border-[#F59E0B]/50 bg-[#FFFBEB] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide text-[#B45309]">
-      Inferred
-    </span>
-  );
-}
+const SCENARIO_PRESETS: Array<{
+  id: string;
+  title: string;
+  plainText: string;
+  lines: EditableWorkloadLine[];
+}> = [
+  {
+    id: "saas-support",
+    title: "SaaS Support + Tagging",
+    plainText:
+      "We run a customer support bot on GPT-4-class models doing about 40k chats a month with a long system prompt, plus a nightly job that tags 200k support tickets.",
+    lines: DEFAULT_LINES,
+  },
+  {
+    id: "rag-code",
+    title: "RAG Docs + Code Review",
+    plainText:
+      "We run a developer RAG assistant on Claude Opus with 60k queries/month and 6k shared context tokens, plus an overnight PR summary job of 15k code diffs.",
+    lines: [
+      {
+        id: "preset-rag-1",
+        label: "Developer Docs RAG",
+        currentModelId: "claude-opus-5-5",
+        requestsPerMonth: 60_000,
+        avgInputTokens: 6_000,
+        avgOutputTokens: 450,
+        taskType: "rag_qa",
+        qualityRequirement: "good_enough",
+        repeatedPrefixShare: 0.75,
+        batchEligibleShare: 0,
+        inferredFields: [],
+      },
+      {
+        id: "preset-rag-2",
+        label: "Nightly PR Summariser",
+        currentModelId: "claude-sonnet-5-5",
+        requestsPerMonth: 15_000,
+        avgInputTokens: 4_500,
+        avgOutputTokens: 600,
+        taskType: "code_generation",
+        qualityRequirement: "good_enough",
+        repeatedPrefixShare: 0.35,
+        batchEligibleShare: 1,
+        inferredFields: [],
+      },
+    ],
+  },
+  {
+    id: "lean-stack",
+    title: "Already Lean Stack",
+    plainText:
+      "Small internal Slack classifier running 8k short requests a month on Nemotron 3.5 Lightning 30B.",
+    lines: [
+      {
+        id: "preset-lean-1",
+        label: "Internal Slack Tagger",
+        currentModelId: "nemotron-3.5-lightning-30b",
+        requestsPerMonth: 8_000,
+        avgInputTokens: 600,
+        avgOutputTokens: 80,
+        taskType: "classification_extraction",
+        qualityRequirement: "cheapest_that_works",
+        repeatedPrefixShare: 0,
+        batchEligibleShare: 0,
+        inferredFields: [],
+      },
+    ],
+  },
+];
 
 const DEFAULT_PERSISTED_STATE: PersistedState = {
   plainText: "",
@@ -169,6 +225,46 @@ function writeWorkloadStorage(next: PersistedState): void {
   }
 }
 
+function createBlankLine(index: number): EditableWorkloadLine {
+  return {
+    id: `line-${Date.now()}-${index}`,
+    label: `Workload Line ${index}`,
+    currentModelId: "gpt-6.2-sol",
+    requestsPerMonth: 25_000,
+    avgInputTokens: 1_500,
+    avgOutputTokens: 300,
+    taskType: "chat",
+    qualityRequirement: "good_enough",
+    repeatedPrefixShare: 0.5,
+    batchEligibleShare: 0,
+    inferredFields: [],
+  };
+}
+
+function estimateLineMonthlyBaseline(line: EditableWorkloadLine): number {
+  const model = MODEL_BY_ID[line.currentModelId];
+  if (!model) return 0;
+  const reqs = Math.max(0, line.requestsPerMonth);
+  const inM = (reqs * Math.max(0, line.avgInputTokens)) / 1_000_000;
+  const outM = (reqs * Math.max(0, line.avgOutputTokens)) / 1_000_000;
+  return inM * model.inputPer1M + outM * model.outputPer1M;
+}
+
+function formatUsd(amount: number): string {
+  return `$${amount.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+function InferredBadge() {
+  return (
+    <span className="ml-1.5 border border-[#F59E0B]/50 bg-[#FFFBEB] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide text-[#B45309]">
+      Inferred
+    </span>
+  );
+}
+
 export function MeterCheckWorkspace() {
   const persisted = useSyncExternalStore(
     subscribeWorkloadStorage,
@@ -197,20 +293,30 @@ export function MeterCheckWorkspace() {
     }
   }, [hasCalculated, lines]);
 
-  function updateLineField<K extends keyof EditableWorkloadLine>(
+  const liveDraftMonthlyTotal = useMemo(
+    () =>
+      lines.reduce(
+        (sum, line) => sum + estimateLineMonthlyBaseline(line),
+        0,
+      ),
+    [lines],
+  );
+
+  function updateLineFields(
     lineId: string,
-    field: K,
-    value: EditableWorkloadLine[K],
-    inferredKey?: InferredFieldName,
+    patch: Partial<EditableWorkloadLine>,
+    clearInferredKeys: InferredFieldName[] = [],
   ) {
+    const clearSet = new Set(clearInferredKeys);
     const nextLines = lines.map((line) => {
       if (line.id !== lineId) return line;
-      const nextInferred = inferredKey
-        ? line.inferredFields.filter((item) => item !== inferredKey)
-        : line.inferredFields;
+      const nextInferred =
+        clearSet.size > 0
+          ? line.inferredFields.filter((item) => !clearSet.has(item))
+          : line.inferredFields;
       return {
         ...line,
-        [field]: value,
+        ...patch,
         inferredFields: nextInferred,
       };
     });
@@ -222,13 +328,30 @@ export function MeterCheckWorkspace() {
     const defaultModel =
       providerModels.find((m) => m.sizeTier === "mid") ?? providerModels[0];
     if (!defaultModel) return;
-    updateLineField(lineId, "currentModelId", defaultModel.id, "currentModelId");
+    updateLineFields(
+      lineId,
+      { currentModelId: defaultModel.id },
+      ["currentModelId"],
+    );
   }
 
   function handleAddLine() {
     writeWorkloadStorage({
       ...persisted,
       lines: [...lines, createBlankLine(lines.length + 1)],
+    });
+  }
+
+  function handleDuplicateLine(line: EditableWorkloadLine) {
+    const copy: EditableWorkloadLine = {
+      ...line,
+      id: `line-${Date.now()}-copy`,
+      label: `${line.label} (Copy)`,
+      inferredFields: [],
+    };
+    writeWorkloadStorage({
+      ...persisted,
+      lines: [...lines, copy],
     });
   }
 
@@ -240,10 +363,12 @@ export function MeterCheckWorkspace() {
     });
   }
 
-  function handleLoadSample() {
+  function handleApplyScenario(presetId: string) {
+    const preset = SCENARIO_PRESETS.find((p) => p.id === presetId);
+    if (!preset) return;
     writeWorkloadStorage({
-      plainText: SAMPLE_PLAIN_ENGLISH,
-      lines: DEFAULT_LINES,
+      plainText: preset.plainText,
+      lines: preset.lines,
       hasCalculated: true,
     });
     setIntakeNotice(null);
@@ -310,7 +435,7 @@ export function MeterCheckWorkspace() {
         }),
       );
 
-      // Wait for explicit user review before running cost calculation.
+      // Show extracted fields for human review before running calculations.
       writeWorkloadStorage({
         plainText,
         lines: extracted,
@@ -344,33 +469,84 @@ export function MeterCheckWorkspace() {
   }
 
   return (
-    <div className="space-y-8">
-      {/* Step 1: Plain-English AI Intake */}
+    <div className="space-y-6">
+      {/* Compact 3-Step Workflow Strip */}
+      <ol className="grid divide-y divide-[#E4E4E7] border border-[#E4E4E7] bg-white font-mono text-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <li className="flex items-center gap-2.5 px-4 py-2.5">
+          <span className="border border-[#09090B] bg-[#09090B] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+            01
+          </span>
+          <span className="text-[#09090B]">
+            Describe or enter workload
+          </span>
+        </li>
+        <li className="flex items-center gap-2.5 px-4 py-2.5">
+          <span
+            className={`border px-1.5 py-0.5 text-[10px] font-semibold ${
+              needsReviewBeforeCalc
+                ? "border-[#B45309] bg-[#FFFBEB] text-[#B45309]"
+                : "border-[#D4D4D8] bg-[#FAFAF9] text-[#52525B]"
+            }`}
+          >
+            02
+          </span>
+          <span className="text-[#52525B]">
+            Review inferred tokens &amp; tiers
+          </span>
+        </li>
+        <li className="flex items-center gap-2.5 px-4 py-2.5">
+          <span
+            className={`border px-1.5 py-0.5 text-[10px] font-semibold ${
+              hasCalculated
+                ? "border-[#065F46] bg-[#ECFDF5] text-[#065F46]"
+                : "border-[#D4D4D8] bg-[#FAFAF9] text-[#52525B]"
+            }`}
+          >
+            03
+          </span>
+          <span className={hasCalculated ? "font-medium text-[#065F46]" : "text-[#52525B]"}>
+            Inspect deterministic ledger
+          </span>
+        </li>
+      </ol>
+
+      {/* Step 1: Plain-English AI Intake + Quick Scenarios */}
       <section
         aria-labelledby="intake-heading"
         className="border border-[#E4E4E7] bg-white p-5 sm:p-6"
       >
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2
               id="intake-heading"
               className="text-sm font-semibold text-[#09090B]"
             >
               1. Describe Your Workload in Plain English{" "}
-              <span className="font-normal text-[#52525B]">(Optional AI Parser)</span>
+              <span className="font-normal text-[#52525B]">
+                (Optional AI Intake)
+              </span>
             </h2>
             <p className="mt-1 text-xs text-[#52525B]">
-              Skip manual token estimates—describe your setup and review the
-              extracted fields before any math runs.
+              Paste a rough note about models and traffic—or load a sample
+              workload in one click.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={handleLoadSample}
-            className="cursor-pointer font-mono text-xs underline underline-offset-4 text-[#09090B] hover:text-[#065F46]"
-          >
-            Load sample workload
-          </button>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 font-mono text-[11px] text-[#52525B]">
+              Presets:
+            </span>
+            {SCENARIO_PRESETS.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => handleApplyScenario(preset.id)}
+                className="cursor-pointer border border-[#D4D4D8] bg-[#FAFAF9] px-2.5 py-1 font-mono text-[11px] text-[#09090B] transition-colors hover:border-[#09090B] hover:bg-white"
+              >
+                {preset.title}
+              </button>
+            ))}
+          </div>
         </div>
 
         <form onSubmit={handleExtractFromPlainEnglish} className="mt-4 space-y-3">
@@ -393,18 +569,16 @@ export function MeterCheckWorkspace() {
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="font-mono text-xs tabular-nums text-[#52525B]">
-              {plainText.length} / 1,500 chars · Only this parser uses an LLM;
-              cost math is 100% deterministic.
+              {plainText.length} / 1,500 chars · AI parses text only; cost math
+              runs deterministically.
             </span>
-            <div className="flex items-center gap-3">
-              <button
-                type="submit"
-                disabled={intakeLoading}
-                className="cursor-pointer border border-[#09090B] bg-[#09090B] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#27272A] disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {intakeLoading ? "Extracting..." : "Extract Fields with AI"}
-              </button>
-            </div>
+            <button
+              type="submit"
+              disabled={intakeLoading}
+              className="cursor-pointer border border-[#09090B] bg-[#09090B] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#27272A] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {intakeLoading ? "Extracting..." : "Extract Fields with AI"}
+            </button>
           </div>
         </form>
 
@@ -433,17 +607,21 @@ export function MeterCheckWorkspace() {
         aria-labelledby="workload-form-heading"
         className="border border-[#E4E4E7] bg-white p-5 sm:p-6"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4E7] pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4E7] pb-4">
           <div>
-            <h2
-              id="workload-form-heading"
-              className="text-sm font-semibold text-[#09090B]"
-            >
-              2. Workload Lines ({lines.length})
-            </h2>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h2
+                id="workload-form-heading"
+                className="text-sm font-semibold text-[#09090B]"
+              >
+                2. Workload Lines ({lines.length})
+              </h2>
+              <span className="border border-[#E4E4E7] bg-[#FAFAF9] px-2 py-0.5 font-mono text-xs tabular-nums text-[#52525B]">
+                Est. current: {formatUsd(liveDraftMonthlyTotal)}/mo
+              </span>
+            </div>
             <p className="mt-0.5 text-xs text-[#52525B]">
-              Form state saves automatically in your browser across page
-              reloads.
+              Saved automatically in your browser across page reloads.
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -466,10 +644,9 @@ export function MeterCheckWorkspace() {
 
         {needsReviewBeforeCalc && (
           <div className="mt-4 border border-[#F59E0B]/60 bg-[#FFFBEB] px-4 py-3 text-xs text-[#92400E]">
-            <strong>Review step:</strong> Check the highlighted{" "}
-            <span className="font-mono uppercase">Inferred</span> values below,
-            edit anything inaccurate, then click{" "}
-            <strong>Calculate Cost Audit</strong>.
+            <strong>Review before calculation:</strong> Verify any fields
+            tagged <span className="font-mono uppercase">Inferred</span> below,
+            then click <strong>Calculate Cost Audit</strong>.
           </div>
         )}
 
@@ -481,6 +658,14 @@ export function MeterCheckWorkspace() {
             const providerModels = MODEL_CATALOG.filter(
               (m) => m.provider === activeProvider,
             );
+            const lineBaselineMonthly = estimateLineMonthlyBaseline(line);
+            const prefixTokensPerReq = Math.round(
+              line.avgInputTokens * line.repeatedPrefixShare,
+            );
+            const minCacheTokens = currentModel?.minCachePrefixTokens ?? 1024;
+            const supportsCaching =
+              currentModel?.cachedReadPer1M !== null &&
+              currentModel?.cachedReadPer1M !== undefined;
 
             return (
               <fieldset
@@ -488,10 +673,10 @@ export function MeterCheckWorkspace() {
                 className="border border-[#E4E4E7] bg-[#FAFAF9] p-4 sm:p-5"
               >
                 <legend className="px-1 font-mono text-xs font-semibold uppercase tracking-wide text-[#52525B]">
-                  Line {index + 1}
+                  Line {String(index + 1).padStart(2, "0")}
                 </legend>
 
-                <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E4E4E7] pb-4">
                   <div className="min-w-[220px] flex-1">
                     <label
                       htmlFor={`${line.id}-label`}
@@ -506,21 +691,33 @@ export function MeterCheckWorkspace() {
                       maxLength={80}
                       value={line.label}
                       onChange={(e) =>
-                        updateLineField(line.id, "label", e.target.value)
+                        updateLineFields(line.id, { label: e.target.value })
                       }
                       className="mt-1 w-full border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
                     />
                   </div>
 
-                  {lines.length > 1 && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="border border-[#E4E4E7] bg-white px-2.5 py-2 font-mono text-xs tabular-nums text-[#09090B]">
+                      {formatUsd(lineBaselineMonthly)}/mo
+                    </span>
                     <button
                       type="button"
-                      onClick={() => handleRemoveLine(line.id)}
-                      className="cursor-pointer self-end border border-[#E4E4E7] bg-white px-3 py-2 font-mono text-xs text-[#B91C1C] hover:border-[#B91C1C]"
+                      onClick={() => handleDuplicateLine(line)}
+                      className="cursor-pointer border border-[#D4D4D8] bg-white px-3 py-2 font-mono text-xs text-[#09090B] hover:border-[#09090B]"
                     >
-                      Remove
+                      Duplicate
                     </button>
-                  )}
+                    {lines.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveLine(line.id)}
+                        className="cursor-pointer border border-[#E4E4E7] bg-white px-3 py-2 font-mono text-xs text-[#B91C1C] hover:border-[#B91C1C]"
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -567,11 +764,10 @@ export function MeterCheckWorkspace() {
                       id={`${line.id}-model`}
                       value={line.currentModelId}
                       onChange={(e) =>
-                        updateLineField(
+                        updateLineFields(
                           line.id,
-                          "currentModelId",
-                          e.target.value,
-                          "currentModelId",
+                          { currentModelId: e.target.value },
+                          ["currentModelId"],
                         )
                       }
                       className="mt-1 w-full border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
@@ -581,6 +777,38 @@ export function MeterCheckWorkspace() {
                           {m.name} (${m.inputPer1M}/${m.outputPer1M} per 1M)
                         </option>
                       ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor={`${line.id}-task`}
+                      className="block text-xs font-medium text-[#09090B]"
+                    >
+                      Task Type
+                      {line.inferredFields.includes("taskType") && (
+                        <InferredBadge />
+                      )}
+                    </label>
+                    <select
+                      id={`${line.id}-task`}
+                      value={line.taskType}
+                      onChange={(e) =>
+                        updateLineFields(
+                          line.id,
+                          { taskType: e.target.value as TaskType },
+                          ["taskType"],
+                        )
+                      }
+                      className="mt-1 w-full border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
+                    >
+                      {(Object.keys(TASK_TYPE_LABELS) as TaskType[]).map(
+                        (t) => (
+                          <option key={t} value={t}>
+                            {TASK_TYPE_LABELS[t]}
+                          </option>
+                        ),
+                      )}
                     </select>
                   </div>
 
@@ -602,15 +830,37 @@ export function MeterCheckWorkspace() {
                       required
                       value={line.requestsPerMonth}
                       onChange={(e) =>
-                        updateLineField(
+                        updateLineFields(
                           line.id,
-                          "requestsPerMonth",
-                          Math.max(1, Number(e.target.value) || 0),
-                          "requestsPerMonth",
+                          {
+                            requestsPerMonth: Math.max(
+                              1,
+                              Number(e.target.value) || 0,
+                            ),
+                          },
+                          ["requestsPerMonth"],
                         )
                       }
                       className="mt-1 w-full border border-[#D4D4D8] bg-white px-3 py-2 font-mono text-sm tabular-nums text-[#09090B] focus:border-[#09090B] focus:outline-none"
                     />
+                    <div className="mt-1.5 flex flex-wrap gap-1">
+                      {VOLUME_PRESETS.map((vp) => (
+                        <button
+                          key={vp.label}
+                          type="button"
+                          onClick={() =>
+                            updateLineFields(
+                              line.id,
+                              { requestsPerMonth: vp.value },
+                              ["requestsPerMonth"],
+                            )
+                          }
+                          className="cursor-pointer border border-[#E4E4E7] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#52525B] hover:border-[#09090B] hover:text-[#09090B]"
+                        >
+                          {vp.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
 
                   <div>
@@ -631,15 +881,40 @@ export function MeterCheckWorkspace() {
                       required
                       value={line.avgInputTokens}
                       onChange={(e) =>
-                        updateLineField(
+                        updateLineFields(
                           line.id,
-                          "avgInputTokens",
-                          Math.max(1, Number(e.target.value) || 0),
-                          "avgInputTokens",
+                          {
+                            avgInputTokens: Math.max(
+                              1,
+                              Number(e.target.value) || 0,
+                            ),
+                          },
+                          ["avgInputTokens"],
                         )
                       }
                       className="mt-1 w-full border border-[#D4D4D8] bg-white px-3 py-2 font-mono text-sm tabular-nums text-[#09090B] focus:border-[#09090B] focus:outline-none"
                     />
+                    <div className="mt-1.5 flex flex-wrap gap-1">
+                      {TOKEN_PRESETS.map((tp) => (
+                        <button
+                          key={tp.label}
+                          type="button"
+                          onClick={() =>
+                            updateLineFields(
+                              line.id,
+                              {
+                                avgInputTokens: tp.inTokens,
+                                avgOutputTokens: tp.outTokens,
+                              },
+                              ["avgInputTokens", "avgOutputTokens"],
+                            )
+                          }
+                          className="cursor-pointer border border-[#E4E4E7] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#52525B] hover:border-[#09090B] hover:text-[#09090B]"
+                        >
+                          {tp.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
 
                   <div>
@@ -660,48 +935,22 @@ export function MeterCheckWorkspace() {
                       required
                       value={line.avgOutputTokens}
                       onChange={(e) =>
-                        updateLineField(
+                        updateLineFields(
                           line.id,
-                          "avgOutputTokens",
-                          Math.max(1, Number(e.target.value) || 0),
-                          "avgOutputTokens",
+                          {
+                            avgOutputTokens: Math.max(
+                              1,
+                              Number(e.target.value) || 0,
+                            ),
+                          },
+                          ["avgOutputTokens"],
                         )
                       }
                       className="mt-1 w-full border border-[#D4D4D8] bg-white px-3 py-2 font-mono text-sm tabular-nums text-[#09090B] focus:border-[#09090B] focus:outline-none"
                     />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor={`${line.id}-task`}
-                      className="block text-xs font-medium text-[#09090B]"
-                    >
-                      Task Type
-                      {line.inferredFields.includes("taskType") && (
-                        <InferredBadge />
-                      )}
-                    </label>
-                    <select
-                      id={`${line.id}-task`}
-                      value={line.taskType}
-                      onChange={(e) =>
-                        updateLineField(
-                          line.id,
-                          "taskType",
-                          e.target.value as TaskType,
-                          "taskType",
-                        )
-                      }
-                      className="mt-1 w-full border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
-                    >
-                      {(Object.keys(TASK_TYPE_LABELS) as TaskType[]).map(
-                        (t) => (
-                          <option key={t} value={t}>
-                            {TASK_TYPE_LABELS[t]}
-                          </option>
-                        ),
-                      )}
-                    </select>
+                    <p className="mt-1.5 font-mono text-[10px] text-[#52525B]">
+                      ~{Math.round(line.avgOutputTokens * 0.75)} English words
+                    </p>
                   </div>
                 </div>
 
@@ -720,11 +969,13 @@ export function MeterCheckWorkspace() {
                       id={`${line.id}-quality`}
                       value={line.qualityRequirement}
                       onChange={(e) =>
-                        updateLineField(
+                        updateLineFields(
                           line.id,
-                          "qualityRequirement",
-                          e.target.value as QualityRequirement,
-                          "qualityRequirement",
+                          {
+                            qualityRequirement: e.target
+                              .value as QualityRequirement,
+                          },
+                          ["qualityRequirement"],
                         )
                       }
                       className="mt-1 w-full border border-[#D4D4D8] bg-white px-3 py-2 text-sm text-[#09090B] focus:border-[#09090B] focus:outline-none"
@@ -760,17 +1011,30 @@ export function MeterCheckWorkspace() {
                       step={5}
                       value={Math.round(line.repeatedPrefixShare * 100)}
                       onChange={(e) =>
-                        updateLineField(
+                        updateLineFields(
                           line.id,
-                          "repeatedPrefixShare",
-                          Number(e.target.value) / 100,
-                          "repeatedPrefixShare",
+                          { repeatedPrefixShare: Number(e.target.value) / 100 },
+                          ["repeatedPrefixShare"],
                         )
                       }
                       className="mt-2.5 w-full accent-[#065F46]"
                     />
-                    <p className="mt-0.5 text-[11px] text-[#52525B]">
-                      System prompt / shared RAG prefix (for caching)
+                    <p className="mt-0.5 font-mono text-[11px] text-[#52525B]">
+                      {!supportsCaching ? (
+                        "Current model omits cache pricing"
+                      ) : line.repeatedPrefixShare === 0 ? (
+                        "System prompt / shared context"
+                      ) : prefixTokensPerReq >= minCacheTokens ? (
+                        <span className="text-[#065F46]">
+                          {prefixTokensPerReq.toLocaleString()} prefix tok (cache
+                          eligible &ge; {minCacheTokens})
+                        </span>
+                      ) : (
+                        <span className="text-[#B45309]">
+                          {prefixTokensPerReq.toLocaleString()} tok (below{" "}
+                          {minCacheTokens}-tok cache min on {currentModel?.name})
+                        </span>
+                      )}
                     </p>
                   </div>
 
@@ -797,11 +1061,10 @@ export function MeterCheckWorkspace() {
                       step={5}
                       value={Math.round(line.batchEligibleShare * 100)}
                       onChange={(e) =>
-                        updateLineField(
+                        updateLineFields(
                           line.id,
-                          "batchEligibleShare",
-                          Number(e.target.value) / 100,
-                          "batchEligibleShare",
+                          { batchEligibleShare: Number(e.target.value) / 100 },
+                          ["batchEligibleShare"],
                         )
                       }
                       className="mt-2.5 w-full accent-[#065F46]"
@@ -848,12 +1111,12 @@ export function MeterCheckWorkspace() {
               id="save-report-heading"
               className="text-sm font-semibold text-[#09090B]"
             >
-              Save &amp; Share Report (Next Module)
+              Save &amp; Share Report (Next Milestone)
             </h3>
             <p className="mt-1 text-xs text-[#52525B]">
-              Postgres persistence, transactional email link delivery via
-              Resend, and dynamic public Open Graph sharing (`/r/[id]`) are the
-              next build milestone.
+              Postgres persistence, transactional report emails via Resend
+              (`meterchec.me`), and public shareable URLs (`/r/[id]`) with
+              dynamic Open Graph social cards will be wired next.
             </p>
           </section>
         </>

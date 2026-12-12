@@ -12,7 +12,7 @@ For full verification (ESLint + TypeScript type-check + Vitest):
 npm run lint && npm run typecheck && npm test
 ```
 
-## Test Coverage Breakdown (17 tests across 4 files)
+## Test Coverage Breakdown (20 tests across 6 files)
 
 ### 1. Deterministic Cost Engine (`src/lib/cost-engine/engine.test.ts` — 8 tests)
 1. **Six-provider catalog completeness:** Verifies OpenAI, Anthropic, Google (Gemini), Mistral, DeepSeek, and Fireworks AI (hosted open-weight) each expose flagship, mid-tier, and smallest models.
@@ -38,3 +38,10 @@ npm run lint && npm run typecheck && npm test
 ### 4. Intake API Route Behavior (`src/app/api/intake/route.test.ts` — 2 tests)
 1. **AI-off manual fallback:** Confirms `POST /api/intake` returns HTTP `503` with `fallbackToManual: true` and `errorCode: "ai_unavailable"` when no LLM API key is configured.
 2. **Invalid payload rejection:** Confirms short or malformed requests fail cleanly with HTTP `400`.
+
+### 5. Public Report Privacy Projection (`src/lib/db/reports.test.ts` — 1 test)
+1. **Private field stripping:** Confirms `toPublicReport` removes `email`, `companyName`, `role`, and `spendBand` so shared `/r/[id]` payloads only expose models, volumes, and savings.
+
+### 6. Reports & Lead Capture API (`src/app/api/reports/route.test.ts` — 2 tests)
+1. **Email validation:** Confirms `POST /api/reports` rejects malformed email addresses with HTTP `400`.
+2. **Unconfigured database handling:** Confirms `POST /api/reports` returns HTTP `503` cleanly when `DATABASE_URL` is absent.

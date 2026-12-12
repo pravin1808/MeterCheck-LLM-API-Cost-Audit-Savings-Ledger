@@ -15,6 +15,7 @@ import {
 } from "@/lib/cost-engine";
 import type { InferredFieldName } from "@/lib/intake/schema";
 import { ResultsLedger } from "./ResultsLedger";
+import { SaveReportPanel } from "./SaveReportPanel";
 
 const STORAGE_KEY = "metercheck:workload-state:v1";
 
@@ -1105,19 +1106,12 @@ export function MeterCheckWorkspace() {
           <section
             ref={saveSectionRef}
             aria-labelledby="save-report-heading"
-            className="border border-dashed border-[#D4D4D8] bg-white p-5 sm:p-6"
           >
-            <h3
-              id="save-report-heading"
-              className="text-sm font-semibold text-[#09090B]"
-            >
-              Save &amp; Share Report (Next Milestone)
-            </h3>
-            <p className="mt-1 text-xs text-[#52525B]">
-              Postgres persistence, transactional report emails via Resend
-              (`meterchec.me`), and public shareable URLs (`/r/[id]`) with
-              dynamic Open Graph social cards will be wired next.
-            </p>
+            <SaveReportPanel
+              key={JSON.stringify(lines)}
+              lines={lines}
+              report={report}
+            />
           </section>
         </>
       )}

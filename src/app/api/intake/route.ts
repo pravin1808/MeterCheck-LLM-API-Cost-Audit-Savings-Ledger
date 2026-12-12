@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
 import {
+  enforceScopedIpRateLimit,
+  reconcileGlobalDailyLlmBudget,
+  reserveGlobalDailyLlmBudget,
+} from "@/lib/db/guardrails-store";
+import {
   ESTIMATED_WORST_CASE_CALL_USD,
-  checkIpRateLimit,
-  reconcileDailyLlmBudget,
-  reserveDailyLlmBudget,
+  IP_BURST_MAX_REQUESTS,
+  IP_HOURLY_MAX_REQUESTS,
 } from "@/lib/intake/guardrails";
 import { runPlainEnglishIntake } from "@/lib/intake/provider";
 import { IntakeRequestSchema } from "@/lib/intake/schema";
@@ -48,23 +52,52 @@ export async function POST(request: Request) {
   }
 
   const ip = getClientIp(request);
-  const rateLimit = checkIpRateLimit(ip);
-  if (!rateLimit.allowed) {
+
+  const burstCheck = await enforceScopedIpRateLimit(
+    "intake_min",
+    ip,
+    IP_BURST_MAX_REQUESTS,
+    60,
+  );
+  if (!burstCheck.allowed) {
     return NextResponse.json(
       {
         ok: false,
         fallbackToManual: true,
         errorCode: "rate_limited",
-        message: rateLimit.message,
+        message: burstCheck.message,
       },
       {
         status: 429,
-        headers: { "Retry-After": String(rateLimit.retryAfterSeconds) },
+        headers: { "Retry-After": String(burstCheck.retryAfterSeconds) },
       },
     );
   }
 
-  const budget = reserveDailyLlmBudget(ESTIMATED_WORST_CASE_CALL_USD);
+  const hourlyCheck = await enforceScopedIpRateLimit(
+    "intake_hour",
+    ip,
+    IP_HOURLY_MAX_REQUESTS,
+    3600,
+  );
+  if (!hourlyCheck.allowed) {
+    return NextResponse.json(
+      {
+        ok: false,
+        fallbackToManual: true,
+        errorCode: "rate_limited",
+        message: hourlyCheck.message,
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(hourlyCheck.retryAfterSeconds) },
+      },
+    );
+  }
+
+  const budget = await reserveGlobalDailyLlmBudget(
+    ESTIMATED_WORST_CASE_CALL_USD,
+  );
   if (!budget.allowed) {
     return NextResponse.json(
       {
@@ -78,7 +111,7 @@ export async function POST(request: Request) {
   }
 
   const result = await runPlainEnglishIntake(parsedInput.data.description);
-  reconcileDailyLlmBudget(
+  await reconcileGlobalDailyLlmBudget(
     budget.reservedUsd,
     result.actualCostUsd,
     budget.dateKey,

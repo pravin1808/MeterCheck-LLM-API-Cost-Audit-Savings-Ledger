@@ -81,10 +81,18 @@ export async function sendReportEmail(params: {
     });
 
     if (!response.ok) {
+      let detail = "";
+      try {
+        const errBody = (await response.json()) as { message?: string };
+        if (errBody.message) {
+          detail = ` (${errBody.message})`;
+        }
+      } catch {
+        // Ignore non-JSON error bodies
+      }
       return {
         sent: false,
-        statusMessage:
-          "Report saved, but email delivery failed (verify domain DNS and RESEND_API_KEY).",
+        statusMessage: `Report saved, but email delivery failed${detail}.`,
       };
     }
 

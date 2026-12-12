@@ -2,7 +2,7 @@ import { buildIntakeUserPrompt, INTAKE_SYSTEM_PROMPT } from "./prompt";
 import { parseIntakeJsonResponse, type IntakeOutput } from "./schema";
 
 const LLM_TIMEOUT_MS = 8000;
-const MAX_OUTPUT_TOKENS = 900;
+const MAX_OUTPUT_TOKENS = 1600;
 
 export type IntakeLlmResult =
   | {
@@ -24,20 +24,23 @@ export type IntakeLlmResult =
       actualCostUsd: number;
     };
 
-async function callGeminiIntake(
+async function callSingleGeminiModel(
+  model: string,
   description: string,
   apiKey: string,
-): Promise<IntakeLlmResult> {
-  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+): Promise<{ retryable: boolean; result: IntakeLlmResult }> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), LLM_TIMEOUT_MS);
 
   try {
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
         signal: controller.signal,
         body: JSON.stringify({
           systemInstruction: {
@@ -60,11 +63,14 @@ async function callGeminiIntake(
 
     if (!response.ok) {
       return {
-        ok: false,
-        errorCode: "upstream_error",
-        message:
-          "AI intake provider returned an error. Switched to manual entry.",
-        actualCostUsd: 0,
+        retryable: response.status === 429 || response.status >= 500,
+        result: {
+          ok: false,
+          errorCode: "upstream_error",
+          message:
+            "AI intake provider returned an error. Switched to manual entry.",
+          actualCostUsd: 0,
+        },
       };
     }
 
@@ -75,51 +81,93 @@ async function callGeminiIntake(
       usageMetadata?: {
         promptTokenCount?: number;
         candidatesTokenCount?: number;
+        thoughtsTokenCount?: number;
       };
     };
 
     const promptTokens = payload.usageMetadata?.promptTokenCount ?? 800;
-    const outputTokens = payload.usageMetadata?.candidatesTokenCount ?? 400;
-    // Gemini 3.5 Flash-Lite rates: $0.30/1M in, $2.50/1M out (conservative upper bound even on free tier)
+    const outputTokens =
+      (payload.usageMetadata?.candidatesTokenCount ?? 400) +
+      (payload.usageMetadata?.thoughtsTokenCount ?? 0);
+    // Conservative upper bound covering Gemini 3.5 Flash-Lite & Gemini 4 Hydrogen rates
+    const isHydrogen = model.includes("hydrogen");
+    const inRate = isHydrogen ? 1.5 : 0.3;
+    const outRate = isHydrogen ? 7.5 : 2.5;
     const actualCostUsd =
-      (promptTokens * 0.3 + outputTokens * 2.5) / 1_000_000;
+      (promptTokens * inRate + outputTokens * outRate) / 1_000_000;
 
     const rawText = payload.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
     const parsed = parseIntakeJsonResponse(rawText);
     if (!parsed.ok) {
       return {
-        ok: false,
-        errorCode: parsed.errorCode,
-        message: parsed.message,
-        actualCostUsd,
+        retryable: false,
+        result: {
+          ok: false,
+          errorCode: parsed.errorCode,
+          message: parsed.message,
+          actualCostUsd,
+        },
       };
     }
 
     return {
-      ok: true,
-      data: parsed.data,
-      provider: "gemini",
-      actualCostUsd,
+      retryable: false,
+      result: {
+        ok: true,
+        data: parsed.data,
+        provider: "gemini",
+        actualCostUsd,
+      },
     };
   } catch (error) {
     if (error instanceof Error && error.name === "AbortError") {
       return {
-        ok: false,
-        errorCode: "timeout",
-        message:
-          "AI intake timed out after 8 seconds. Switched to manual entry.",
-        actualCostUsd: 0.002,
+        retryable: false,
+        result: {
+          ok: false,
+          errorCode: "timeout",
+          message:
+            "AI intake timed out after 8 seconds. Switched to manual entry.",
+          actualCostUsd: 0.002,
+        },
       };
     }
     return {
-      ok: false,
-      errorCode: "upstream_error",
-      message: "Could not reach AI intake service. Switched to manual entry.",
-      actualCostUsd: 0,
+      retryable: false,
+      result: {
+        ok: false,
+        errorCode: "upstream_error",
+        message: "Could not reach AI intake service. Switched to manual entry.",
+        actualCostUsd: 0,
+      },
     };
   } finally {
     clearTimeout(timeout);
   }
+}
+
+async function callGeminiIntake(
+  description: string,
+  apiKey: string,
+): Promise<IntakeLlmResult> {
+  const configured = process.env.GEMINI_MODEL?.trim();
+  const primaryModel = configured || "gemini-3.5-flash-lite";
+  const firstAttempt = await callSingleGeminiModel(
+    primaryModel,
+    description,
+    apiKey,
+  );
+  if (firstAttempt.result.ok || !firstAttempt.retryable || configured) {
+    return firstAttempt.result;
+  }
+
+  // Fallback once to Gemini 4 Hydrogen if Flash-Lite hits transient free-tier 429/503.
+  const secondAttempt = await callSingleGeminiModel(
+    "gemini-4-hydrogen",
+    description,
+    apiKey,
+  );
+  return secondAttempt.result;
 }
 
 async function callGroqIntake(

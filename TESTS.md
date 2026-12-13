@@ -12,7 +12,7 @@ For full verification (ESLint + TypeScript type-check + Vitest):
 npm run lint && npm run typecheck && npm test
 ```
 
-## Test Coverage Breakdown (20 tests across 6 files)
+## Test Coverage Breakdown (24 tests across 7 files)
 
 ### 1. Deterministic Cost Engine (`src/lib/cost-engine/engine.test.ts` — 8 tests)
 1. **Six-provider catalog completeness:** Verifies OpenAI, Anthropic, Google (Gemini), Mistral, DeepSeek, and Fireworks AI (hosted open-weight) each expose flagship, mid-tier, and smallest models.
@@ -45,3 +45,9 @@ npm run lint && npm run typecheck && npm test
 ### 6. Reports & Lead Capture API (`src/app/api/reports/route.test.ts` — 2 tests)
 1. **Email validation:** Confirms `POST /api/reports` rejects malformed email addresses with HTTP `400`.
 2. **Unconfigured database handling:** Confirms `POST /api/reports` returns HTTP `503` cleanly when `DATABASE_URL` is absent.
+
+### 7. OpenAI & Anthropic Usage CSV Importer (`src/lib/import/csv.test.ts` — 4 tests)
+1. **OpenAI multi-day CSV aggregation:** Verifies multi-day token aggregation, partial-month 30-day scaling, and cache-share computation.
+2. **Anthropic Console CSV import:** Verifies combining uncached input + `cache_read_input_tokens` into total average input tokens and repeated prefix share.
+3. **Legacy model mapping & inferred flags:** Maps legacy snapshots (`gpt-4o`, `claude-3-5-sonnet`) to current catalog IDs and tags `currentModelId` as inferred.
+4. **Malformed CSV safety:** Rejects empty files or missing required columns cleanly without throwing.

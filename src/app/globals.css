@@ -6,14 +6,14 @@
 }
 
 :root {
-  --canvas: #fafaf9;
+  --canvas: #f8fafc;
   --surface: #ffffff;
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
-  --ink: #09090b;
-  --muted: #52525b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --ink: #0f172a;
+  --muted: #475569;
   --savings: #065f46;
-  --waste: #b91c1c;
+  --waste: #be123c;
   --inferred: #b45309;
 }
 

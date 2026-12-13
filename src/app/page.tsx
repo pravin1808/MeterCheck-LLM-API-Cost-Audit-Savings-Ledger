@@ -1,181 +1,111 @@
-import { MODEL_CATALOG } from "@/lib/cost-engine";
+import { Calculator, Lock, ShieldCheck } from "lucide-react";
+import { FaqSection } from "@/components/FaqSection";
 import { MeterCheckWorkspace } from "@/components/MeterCheckWorkspace";
+import { PricingCatalogSection } from "@/components/PricingCatalogSection";
 
 export default function HomePage() {
   return (
     <div className="min-h-screen">
-      <header className="border-b border-[#E4E4E7] bg-white">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <div className="flex items-baseline gap-3">
-            <span className="font-mono text-base font-semibold tracking-tight text-[#09090B]">
+      <header className="sticky top-0 z-20 border-b border-[#E2E8F0] bg-white">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+          <div className="flex items-center gap-2.5">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="20" height="20" rx="4" fill="#0F172A" />
+              <rect x="4" y="11" width="3" height="5" fill="#10B981" />
+              <rect x="8.5" y="7" width="3" height="9" fill="#10B981" />
+              <rect x="13" y="4" width="3" height="12" fill="#FFFFFF" />
+            </svg>
+            <span className="font-mono text-sm font-semibold tracking-tight text-[#0F172A]">
               MeterCheck
             </span>
-            <span className="text-xs text-[#52525B]">
-              by Meterline · LLM API Cost Audit
+            <span className="hidden text-xs text-[#64748B] sm:inline">
+              by Meterline
             </span>
           </div>
+
           <nav
             aria-label="Primary navigation"
-            className="flex items-center gap-4 text-xs text-[#52525B]"
+            className="flex items-center gap-5 text-xs font-medium text-[#475569]"
           >
-            <a href="#calculator" className="hover:text-[#09090B]">
-              Audit Tool
+            <a href="#studio" className="hover:text-[#0F172A]">
+              Audit Studio
             </a>
-            <a href="#catalog-heading" className="hover:text-[#09090B]">
-              Pricing Ledger
+            <a href="#pricing-ledger" className="hover:text-[#0F172A]">
+              Pricing
             </a>
-            <span className="hidden border border-[#E4E4E7] bg-[#FAFAF9] px-2.5 py-1 font-mono text-xs text-[#52525B] sm:inline">
-              Verified 2026-12-12
+            <a href="#faq" className="hover:text-[#0F172A]">
+              FAQ
+            </a>
+            <span className="hidden rounded-full border border-[#065F46]/30 bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#065F46] md:inline">
+              6 Providers · Dec 2026
             </span>
           </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
-        {/* Editorial Hero + Deterministic Spec Strip */}
-        <section className="grid border border-[#E4E4E7] bg-white lg:grid-cols-3">
-          <div className="p-6 sm:p-8 lg:col-span-2">
-            <p className="font-mono text-xs uppercase tracking-wider text-[#065F46]">
-              Zero-Login LLM Spend Audit
-            </p>
-            <h1 className="mt-2 max-w-xl text-2xl font-semibold tracking-tight text-[#09090B] sm:text-3xl">
-              Cut your LLM API bill with verifiable math.
+      <main className="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
+        {/* Tight Editorial Hero Strip */}
+        <section className="flex flex-col justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:flex-row sm:items-center sm:p-6">
+          <div className="max-w-2xl">
+            <h1 className="text-xl font-semibold tracking-tight text-[#0F172A] sm:text-2xl">
+              Cut your LLM API bill without hurting quality.
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#52525B]">
-              Stop routing every prompt to flagship frontier endpoints. Measure
-              exact monthly savings across model downgrades, prompt caching,
-              24-hour batching, complexity routing, and committed capacity.
+            <p className="mt-1.5 text-sm text-[#475569]">
+              Audit your AI spend across six providers in 60 seconds—model
+              tiers, caching, batching, and routing with zero double-counting.
             </p>
           </div>
 
-          <aside
-            aria-label="Audit methodology summary"
-            className="border-t border-[#E4E4E7] bg-[#FAFAF9] p-6 font-mono text-xs lg:border-l lg:border-t-0"
-          >
-            <p className="font-semibold uppercase tracking-wider text-[#09090B]">
-              Audit Guarantees
-            </p>
-            <dl className="mt-3 space-y-2.5 text-[#52525B]">
-              <div className="flex justify-between gap-2 border-b border-[#E4E4E7] pb-1.5">
-                <dt>Providers / Models</dt>
-                <dd className="font-semibold text-[#09090B]">
-                  6 / {MODEL_CATALOG.length}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-2 border-b border-[#E4E4E7] pb-1.5">
-                <dt>Pricing Source</dt>
-                <dd className="font-semibold text-[#09090B]">Official APIs</dd>
-              </div>
-              <div className="flex justify-between gap-2 border-b border-[#E4E4E7] pb-1.5">
-                <dt>Double-Counting</dt>
-                <dd className="font-semibold text-[#065F46]">Zero (Sequential)</dd>
-              </div>
-              <div className="flex justify-between gap-2">
-                <dt>AI in Cost Math</dt>
-                <dd className="font-semibold text-[#09090B]">None (Pure TS)</dd>
-              </div>
-            </dl>
-          </aside>
+          <div className="flex flex-wrap gap-2 font-mono text-[11px] text-[#334155] sm:shrink-0 sm:flex-col sm:items-end">
+            <span className="inline-flex items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1">
+              <ShieldCheck
+                className="h-3.5 w-3.5 text-[#065F46]"
+                aria-hidden="true"
+              />
+              No login required
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1">
+              <Calculator
+                className="h-3.5 w-3.5 text-[#065F46]"
+                aria-hidden="true"
+              />
+              Pure math, zero AI guessing
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1">
+              <Lock
+                className="h-3.5 w-3.5 text-[#065F46]"
+                aria-hidden="true"
+              />
+              Private fields stripped on share
+            </span>
+          </div>
         </section>
 
-        <div id="calculator">
+        {/* Main 2-Column Audit Studio */}
+        <div id="studio">
           <MeterCheckWorkspace />
         </div>
 
-        {/* Full Reference Pricing Ledger */}
-        <section
-          aria-labelledby="catalog-heading"
-          className="border border-[#E4E4E7] bg-white"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4E7] bg-[#FAFAF9] px-5 py-3.5">
-            <h2
-              id="catalog-heading"
-              className="text-sm font-semibold text-[#09090B]"
-            >
-              Verified Pricing Ledger ({MODEL_CATALOG.length} models across 6
-              providers)
-            </h2>
-            <span className="font-mono text-xs text-[#52525B]">
-              USD per 1M tokens · Checked 2026-12-12
-            </span>
-          </div>
+        {/* Compact Provider-Tabbed Pricing Reference */}
+        <PricingCatalogSection />
 
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left text-xs">
-              <thead>
-                <tr className="border-b border-[#E4E4E7] bg-white font-mono text-[#52525B]">
-                  <th className="px-5 py-2.5 font-medium">Provider</th>
-                  <th className="px-3 py-2.5 font-medium">Model</th>
-                  <th className="px-3 py-2.5 font-medium">Tier</th>
-                  <th className="px-3 py-2.5 text-right font-medium">
-                    Input / 1M
-                  </th>
-                  <th className="px-3 py-2.5 text-right font-medium">
-                    Output / 1M
-                  </th>
-                  <th className="px-3 py-2.5 text-right font-medium">
-                    Cache Read
-                  </th>
-                  <th className="px-3 py-2.5 text-right font-medium">
-                    Batch Off
-                  </th>
-                  <th className="px-5 py-2.5 text-right font-medium">Source</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E4E4E7]">
-                {MODEL_CATALOG.map((model) => (
-                  <tr key={model.id} className="hover:bg-[#FAFAF9]">
-                    <td className="px-5 py-2.5 text-[#52525B]">
-                      {model.providerLabel}
-                    </td>
-                    <td className="px-3 py-2.5 font-medium text-[#09090B]">
-                      {model.name}
-                    </td>
-                    <td className="px-3 py-2.5 font-mono uppercase text-[#52525B]">
-                      {model.sizeTier}
-                    </td>
-                    <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[#09090B]">
-                      ${model.inputPer1M.toFixed(2)}
-                    </td>
-                    <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[#09090B]">
-                      ${model.outputPer1M.toFixed(2)}
-                    </td>
-                    <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[#52525B]">
-                      {model.cachedReadPer1M !== null
-                        ? `$${model.cachedReadPer1M.toFixed(3).replace(/0$/, "")}`
-                        : "—"}
-                    </td>
-                    <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[#52525B]">
-                      {model.batchDiscount > 0
-                        ? `${Math.round(model.batchDiscount * 100)}%`
-                        : "—"}
-                    </td>
-                    <td className="px-5 py-2.5 text-right font-mono">
-                      <a
-                        href={model.sourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-[#065F46] underline underline-offset-2 hover:text-[#09090B]"
-                      >
-                        Docs ↗
-                      </a>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+        {/* 5-Question FAQ */}
+        <FaqSection />
       </main>
 
-      <footer className="border-t border-[#E4E4E7] bg-white">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-4 font-mono text-xs text-[#52525B] sm:px-6">
+      <footer className="border-t border-[#E2E8F0] bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 font-mono text-xs text-[#475569] sm:px-6">
           <span>
             MeterCheck · Built for Meterline (fictional assignment company)
           </span>
           <span>
-            Form drafts stay in your browser unless you explicitly save a
-            report.
+            Drafts stay in your browser unless you save a report.
           </span>
         </div>
       </footer>

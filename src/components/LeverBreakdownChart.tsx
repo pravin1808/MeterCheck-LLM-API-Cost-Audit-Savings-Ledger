@@ -28,19 +28,19 @@ const LEVER_ROWS: Array<{
   {
     key: "batch",
     label: "3. 24h Batch Pricing",
-    color: "#0369A1",
+    color: "#0284C7",
     note: "Async discount on remaining post-cache batch share",
   },
   {
     key: "routing",
     label: "4. Complexity Routing",
-    color: "#52525B",
+    color: "#475569",
     note: "Easy-request split to economy model after batch/cache",
   },
   {
     key: "meterline",
     label: "5. Meterline Committed",
-    color: "#09090B",
+    color: "#0F172A",
     note: "Flat 20% off remaining self-serve optimized spend",
   },
 ];
@@ -74,15 +74,14 @@ export function LeverBreakdownChart({
   );
 
   return (
-    <div className="border border-[#E4E4E7] bg-white p-5 sm:p-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E4E4E7] pb-3.5">
+    <div className="rounded-lg border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E2E8F0] pb-3">
         <div>
-          <h3 className="text-sm font-semibold text-[#09090B]">
-            Monthly Spend Waterfall &amp; Lever Attribution
+          <h3 className="text-sm font-semibold text-[#0F172A]">
+            Spend Waterfall &amp; Lever Attribution
           </h3>
-          <p className="mt-0.5 text-xs text-[#52525B]">
-            Each optimization applies sequentially to the remaining spend—zero
-            double-counting.
+          <p className="mt-0.5 text-xs text-[#475569]">
+            Sequential savings order—no two levers claim the same dollar.
           </p>
         </div>
         <span className="font-mono text-sm font-semibold tabular-nums text-[#065F46]">
@@ -90,21 +89,20 @@ export function LeverBreakdownChart({
         </span>
       </div>
 
-      {/* Before vs After Proportional Allocation Strip */}
-      <div className="mt-5 space-y-2 border border-[#E4E4E7] bg-[#FAFAF9] p-4">
+      <div className="mt-4 space-y-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
         <div className="flex items-center justify-between font-mono text-xs">
-          <span className="text-[#52525B]">Current Baseline (100%)</span>
-          <span className="font-semibold tabular-nums text-[#09090B]">
+          <span className="text-[#475569]">Current Baseline (100%)</span>
+          <span className="font-semibold tabular-nums text-[#0F172A]">
             {formatUsd(currentMonthlySpend)}/mo
           </span>
         </div>
         <div
-          className="flex h-5 w-full overflow-hidden border border-[#D4D4D8] bg-white"
+          className="flex h-4 w-full overflow-hidden rounded border border-[#CBD5E1] bg-white"
           role="img"
           aria-label="Proportional breakdown showing remaining optimized spend versus savings from each lever"
         >
           <div
-            style={{ width: `${remainingPct}%`, backgroundColor: "#E4E4E7" }}
+            style={{ width: `${remainingPct}%`, backgroundColor: "#E2E8F0" }}
             title={`Remaining spend: ${formatUsd(optimizedMonthlySpend)}`}
           />
           {LEVER_ROWS.map((row) => {
@@ -119,9 +117,9 @@ export function LeverBreakdownChart({
             );
           })}
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 font-mono text-[11px] text-[#52525B]">
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 pt-0.5 font-mono text-[11px] text-[#475569]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 border border-[#D4D4D8] bg-[#E4E4E7]" />
+            <span className="inline-block h-2.5 w-2.5 rounded-xs border border-[#CBD5E1] bg-[#E2E8F0]" />
             Remaining ({remainingPct.toFixed(0)}%)
           </span>
           {LEVER_ROWS.map((row) => {
@@ -130,7 +128,7 @@ export function LeverBreakdownChart({
             return (
               <span key={row.key} className="inline-flex items-center gap-1.5">
                 <span
-                  className="inline-block h-2.5 w-2.5"
+                  className="inline-block h-2.5 w-2.5 rounded-xs"
                   style={{ backgroundColor: row.color }}
                 />
                 {row.label.replace(/^\d+\.\s/, "")}
@@ -140,9 +138,8 @@ export function LeverBreakdownChart({
         </div>
       </div>
 
-      {/* Individual Lever Bars */}
       <div
-        className="mt-5 space-y-3.5"
+        className="mt-4 space-y-3"
         role="img"
         aria-label="Horizontal bar chart of monthly savings across five optimization levers"
       >
@@ -156,21 +153,21 @@ export function LeverBreakdownChart({
             <div key={row.key}>
               <div className="flex items-baseline justify-between gap-2 text-xs">
                 <div>
-                  <span className="font-medium text-[#09090B]">
+                  <span className="font-medium text-[#0F172A]">
                     {row.label}
                   </span>
-                  <span className="ml-2 hidden text-[#52525B] sm:inline">
+                  <span className="ml-2 hidden text-[#475569] xl:inline">
                     — {row.note}
                   </span>
                 </div>
-                <div className="shrink-0 font-mono tabular-nums text-[#09090B]">
+                <div className="shrink-0 font-mono tabular-nums text-[#0F172A]">
                   <span className="font-semibold">{formatUsd(val)}</span>
-                  <span className="ml-1.5 text-[#52525B]">
+                  <span className="ml-1.5 text-[#475569]">
                     ({pctOfSavings.toFixed(0)}%)
                   </span>
                 </div>
               </div>
-              <div className="mt-1.5 h-2.5 w-full border border-[#E4E4E7] bg-[#FAFAF9]">
+              <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
                 <svg
                   width="100%"
                   height="100%"

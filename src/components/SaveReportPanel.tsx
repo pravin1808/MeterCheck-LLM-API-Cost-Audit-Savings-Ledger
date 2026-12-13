@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, Copy, ExternalLink, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -52,17 +53,17 @@ export function SaveReportPanel({ lines, report }: SaveReportPanelProps) {
 
   const headingText =
     tierClassification === "high_savings"
-      ? "Save Your Report & Request a Meterline Routing Review"
+      ? "Save Your Report & Request a Meterline Review"
       : tierClassification === "already_efficient"
         ? "Save Your Stack & Get Price-Drop Alerts"
-        : "Save Your Report & Generate a Public Share Link";
+        : "Save Your Report & Get a Shareable Public Link";
 
   const subText =
     tierClassification === "high_savings"
-      ? `Your stack has ${formatUsd(totals.monthlySavings)}/mo in savings (> $1,000/mo). Enter your email to save this audit, receive the link, and optionally schedule a Meterline committed-capacity review.`
+      ? `Your stack shows ${formatUsd(totals.monthlySavings)}/mo in savings (> $1,000/mo). Enter your email to save this audit, receive the link, and optionally schedule a Meterline routing walkthrough.`
       : tierClassification === "already_efficient"
-        ? "Your setup is already lean—we won't pitch unnecessary changes. Enter your email to save your baseline or get notified when providers lower token rates."
-        : "Enter your email to save this audit, receive a copy in your inbox, and get a sanitized public link (email and company name stripped).";
+        ? "Your setup is already lean—we won't pitch unnecessary migrations. Save your baseline or get notified when providers lower token prices."
+        : "Enter your email to save this audit, receive it in your inbox, and create a sanitized public link (email & company stripped).";
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -145,65 +146,72 @@ export function SaveReportPanel({ lines, report }: SaveReportPanelProps) {
   }
 
   return (
-    <div className="border border-[#E4E4E7] bg-white p-5 sm:p-6">
-      <div className="border-b border-[#E4E4E7] pb-4">
-        <p className="font-mono text-xs uppercase tracking-wider text-[#065F46]">
-          Save &amp; Share Audit
+    <div className="rounded-lg border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <div className="border-b border-[#E2E8F0] pb-3.5">
+        <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#065F46]">
+          <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Save &amp; Share Audit</span>
         </p>
-        <h3 className="mt-1 text-base font-semibold text-[#09090B]">
+        <h3 className="mt-1 text-sm font-semibold text-[#0F172A]">
           {headingText}
         </h3>
-        <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#52525B]">
+        <p className="mt-1 text-xs leading-relaxed text-[#475569]">
           {subText}
         </p>
       </div>
 
       {savedResult ? (
-        <div className="mt-5 space-y-5">
-          <div className="border border-[#065F46] bg-[#ECFDF5] p-4">
+        <div className="mt-4 space-y-4">
+          <div className="rounded-md border border-[#065F46]/40 bg-[#ECFDF5] p-4">
             <p className="font-mono text-xs font-semibold uppercase text-[#065F46]">
               Report Saved · #{savedResult.id}
             </p>
-            <p className="mt-1 text-xs text-[#09090B]">
+            <p className="mt-1 text-xs text-[#0F172A]">
               {savedResult.emailStatus}
             </p>
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <code className="flex-1 overflow-x-auto border border-[#D4D4D8] bg-white px-3 py-2 font-mono text-xs text-[#09090B]">
+              <code className="flex-1 overflow-x-auto rounded border border-[#CBD5E1] bg-white px-3 py-2 font-mono text-xs text-[#0F172A]">
                 {savedResult.publicUrl}
               </code>
               <button
                 type="button"
                 onClick={handleCopyShareUrl}
-                className="cursor-pointer border border-[#09090B] bg-[#09090B] px-3.5 py-2 font-mono text-xs font-medium text-white hover:bg-[#27272A]"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#0F172A] px-3 py-2 font-mono text-xs font-medium text-white hover:bg-[#1E293B]"
               >
-                {copied ? "Copied!" : "Copy Share Link"}
+                {copied ? (
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                <span>{copied ? "Copied" : "Copy Link"}</span>
               </button>
               <Link
                 href={savedResult.publicPath}
-                className="border border-[#065F46] bg-white px-3.5 py-2 font-mono text-xs font-medium text-[#065F46] hover:bg-[#FAFAF9]"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#065F46] bg-white px-3 py-2 font-mono text-xs font-medium text-[#065F46] hover:bg-[#F8FAFC]"
               >
-                Open Public Report →
+                <span>Open Public View</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
-            <p className="mt-2 font-mono text-[11px] text-[#52525B]">
+            <p className="mt-2 font-mono text-[11px] text-[#475569]">
               Email, company name, and role are automatically stripped from{" "}
               {savedResult.publicPath}.
             </p>
           </div>
 
-          <div className="space-y-2">
-            <p className="font-mono text-xs text-[#52525B]">
+          <div className="space-y-1.5">
+            <p className="font-mono text-xs text-[#475569]">
               Dynamic Social Link Preview (Open Graph / X Card):
             </p>
-            <div className="max-w-xl border border-[#E4E4E7] bg-[#FAFAF9] p-2">
+            <div className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-2">
               <Image
                 src={`/api/og?id=${encodeURIComponent(savedResult.id)}`}
                 alt="MeterCheck shareable savings Open Graph card"
                 width={1200}
                 height={630}
                 unoptimized
-                className="h-auto w-full border border-[#E4E4E7]"
+                className="h-auto w-full rounded border border-[#E2E8F0]"
               />
             </div>
           </div>
@@ -211,20 +219,20 @@ export function SaveReportPanel({ lines, report }: SaveReportPanelProps) {
           <button
             type="button"
             onClick={() => setSavedResult(null)}
-            className="cursor-pointer font-mono text-xs text-[#52525B] underline underline-offset-4 hover:text-[#09090B]"
+            className="cursor-pointer font-mono text-xs text-[#475569] underline underline-offset-4 hover:text-[#0F172A]"
           >
             Save another copy or update email
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-          <div className="grid gap-4 sm:grid-cols-2">
+        <form onSubmit={handleSubmit} className="mt-4 space-y-3.5">
+          <div className="grid gap-3.5 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="lead-email"
-                className="block text-xs font-medium text-[#09090B]"
+                className="block text-xs font-medium text-[#0F172A]"
               >
-                Work Email <span className="text-[#B91C1C]">*</span>
+                Work Email <span className="text-[#BE123C]">*</span>
               </label>
               <input
                 id="lead-email"
@@ -234,17 +242,17 @@ export function SaveReportPanel({ lines, report }: SaveReportPanelProps) {
                 placeholder="you@company.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 w-full border border-[#D4D4D8] bg-[#FAFAF9] px-3 py-2 text-sm text-[#09090B] focus:border-[#09090B] focus:bg-white focus:outline-none"
+                className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0F172A] focus:border-[#0F172A] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="lead-company"
-                className="block text-xs font-medium text-[#09090B]"
+                className="block text-xs font-medium text-[#0F172A]"
               >
-                Company Name{" "}
-                <span className="font-normal text-[#52525B]">
+                Company{" "}
+                <span className="font-normal text-[#475569]">
                   (Optional · private)
                 </span>
               </label>
@@ -255,17 +263,17 @@ export function SaveReportPanel({ lines, report }: SaveReportPanelProps) {
                 placeholder="Acme AI"
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
-                className="mt-1 w-full border border-[#D4D4D8] bg-[#FAFAF9] px-3 py-2 text-sm text-[#09090B] focus:border-[#09090B] focus:bg-white focus:outline-none"
+                className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0F172A] focus:border-[#0F172A] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="lead-role"
-                className="block text-xs font-medium text-[#09090B]"
+                className="block text-xs font-medium text-[#0F172A]"
               >
                 Role{" "}
-                <span className="font-normal text-[#52525B]">(Optional)</span>
+                <span className="font-normal text-[#475569]">(Optional)</span>
               </label>
               <input
                 id="lead-role"
@@ -274,23 +282,23 @@ export function SaveReportPanel({ lines, report }: SaveReportPanelProps) {
                 placeholder="Founder, CTO, Staff Engineer..."
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
-                className="mt-1 w-full border border-[#D4D4D8] bg-[#FAFAF9] px-3 py-2 text-sm text-[#09090B] focus:border-[#09090B] focus:bg-white focus:outline-none"
+                className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0F172A] focus:border-[#0F172A] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="lead-spend-band"
-                className="block text-xs font-medium text-[#09090B]"
+                className="block text-xs font-medium text-[#0F172A]"
               >
-                Monthly LLM Spend Band{" "}
-                <span className="font-normal text-[#52525B]">(Optional)</span>
+                Monthly LLM Spend{" "}
+                <span className="font-normal text-[#475569]">(Optional)</span>
               </label>
               <select
                 id="lead-spend-band"
                 value={spendBand}
                 onChange={(e) => setSpendBand(e.target.value)}
-                className="mt-1 w-full border border-[#D4D4D8] bg-[#FAFAF9] px-3 py-2 text-sm text-[#09090B] focus:border-[#09090B] focus:bg-white focus:outline-none"
+                className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 text-sm text-[#0F172A] focus:border-[#0F172A] focus:bg-white focus:outline-none"
               >
                 {SPEND_BANDS.map((band) => (
                   <option key={band} value={band}>
@@ -301,7 +309,7 @@ export function SaveReportPanel({ lines, report }: SaveReportPanelProps) {
             </div>
           </div>
 
-          <div className="space-y-2 border-t border-[#E4E4E7] pt-3 text-xs text-[#09090B]">
+          <div className="space-y-2 border-t border-[#E2E8F0] pt-3 text-xs text-[#0F172A]">
             {tierClassification === "high_savings" && (
               <label className="flex cursor-pointer items-center gap-2">
                 <input
@@ -312,7 +320,7 @@ export function SaveReportPanel({ lines, report }: SaveReportPanelProps) {
                 />
                 <span>
                   Offer me a 15-minute Meterline routing &amp; committed-capacity
-                  call (for &gt; $1,000/mo savings)
+                  call (&gt; $1,000/mo savings)
                 </span>
               </label>
             )}
@@ -325,7 +333,7 @@ export function SaveReportPanel({ lines, report }: SaveReportPanelProps) {
                 className="h-4 w-4 accent-[#065F46]"
               />
               <span>
-                Tell me when AI providers drop prices for my selected models
+                Email me if providers drop prices for my selected models
               </span>
             </label>
           </div>
@@ -333,21 +341,20 @@ export function SaveReportPanel({ lines, report }: SaveReportPanelProps) {
           {errorMsg && (
             <div
               role="alert"
-              className="border border-[#B91C1C]/40 bg-[#FEF2F2] px-4 py-3 text-xs text-[#991B1B]"
+              className="rounded-md border border-[#BE123C]/30 bg-[#FFF1F2] px-3.5 py-2.5 text-xs text-[#9F1239]"
             >
               {errorMsg}
             </div>
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <span className="font-mono text-[11px] text-[#52525B]">
-              Email &amp; company stay private; only models, volumes &amp;
-              savings appear on `/r/[id]`.
+            <span className="font-mono text-[11px] text-[#475569]">
+              Email &amp; company are stripped on `/r/[id]`.
             </span>
             <button
               type="submit"
               disabled={saving}
-              className="cursor-pointer border border-[#065F46] bg-[#065F46] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#047857] disabled:cursor-not-allowed disabled:opacity-60"
+              className="cursor-pointer rounded-md bg-[#065F46] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#047857] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving ? "Saving & Creating Link..." : "Save Report & Get Link"}
             </button>

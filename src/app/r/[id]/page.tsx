@@ -77,32 +77,32 @@ export default async function PublicReportPage({
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-[#E4E4E7] bg-white">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <header className="border-b border-[#E2E8F0] bg-white">
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-baseline gap-3">
             <Link
               href="/"
-              className="font-mono text-base font-semibold tracking-tight text-[#09090B]"
+              className="font-mono text-sm font-semibold tracking-tight text-[#0F172A]"
             >
               MeterCheck
             </Link>
-            <span className="text-xs text-[#52525B]">
-              Public Shared Audit · #{publicReport.id}
+            <span className="text-xs text-[#475569]">
+              Public Audit · #{publicReport.id}
             </span>
           </div>
           <Link
             href="/"
-            className="border border-[#09090B] bg-[#09090B] px-3.5 py-1.5 font-mono text-xs font-medium text-white transition-colors hover:bg-[#27272A]"
+            className="rounded-md bg-[#0F172A] px-3.5 py-1.5 font-mono text-xs font-medium text-white transition-colors hover:bg-[#1E293B]"
           >
             Audit Your Own Stack →
           </Link>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 border border-[#E4E4E7] bg-white px-5 py-3 text-xs text-[#52525B]">
+      <main className="mx-auto max-w-5xl space-y-5 px-4 py-8 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] bg-white px-5 py-3 text-xs text-[#475569] shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
           <span>
-            <strong className="text-[#09090B]">Sanitized Public View:</strong>{" "}
+            <strong className="text-[#0F172A]">Sanitized Public View:</strong>{" "}
             Contact email, company name, and role are excluded from shared
             links.
           </span>
@@ -111,17 +111,17 @@ export default async function PublicReportPage({
 
         <ResultsLedger report={publicReport.report} />
 
-        <div className="border border-[#E4E4E7] bg-white p-6 text-center">
-          <h2 className="text-base font-semibold text-[#09090B]">
+        <div className="rounded-lg border border-[#E2E8F0] bg-white p-6 text-center shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+          <h2 className="text-base font-semibold text-[#0F172A]">
             Run this audit on your own LLM stack
           </h2>
-          <p className="mx-auto mt-1 max-w-lg text-xs text-[#52525B]">
+          <p className="mx-auto mt-1 max-w-lg text-xs text-[#475569]">
             No login required. Compare 19 models across 6 providers in under 60
             seconds using verified per-token pricing.
           </p>
           <Link
             href="/"
-            className="mt-4 inline-block border border-[#065F46] bg-[#065F46] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#047857]"
+            className="mt-4 inline-block rounded-md bg-[#065F46] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#047857]"
           >
             Start Free Audit
           </Link>

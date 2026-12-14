@@ -17,12 +17,30 @@ function hashIp(ip: string): string {
   return crypto.createHash("sha256").update(ip.trim() || "unknown").digest("hex").slice(0, 16);
 }
 
+export function resetScopedBucketsForTesting(): void {
+  memoryNamedBuckets.clear();
+}
+
+function getRateLimitMessage(
+  scope: "intake_min" | "intake_hour" | "lead_hour" | "spot_check_hour",
+  maxRequests: number,
+  windowSeconds: number,
+): string {
+  if (scope === "lead_hour") {
+    return `Rate limit reached (max ${maxRequests} saved reports per hour). Please wait before submitting again.`;
+  }
+  if (scope === "spot_check_hour") {
+    return `Spot-check limit reached (max ${maxRequests} side-by-side prompt runs per hour per IP).`;
+  }
+  return `Rate limit reached (max ${maxRequests} AI extractions per ${windowSeconds <= 60 ? "minute" : "hour"}). Use the manual form below or retry shortly.`;
+}
+
 /**
  * Checks a fixed-window IP rate limit using Neon Postgres when available,
  * falling back cleanly to memory in local test/no-DB environments.
  */
 export async function enforceScopedIpRateLimit(
-  scope: "intake_min" | "intake_hour" | "lead_hour",
+  scope: "intake_min" | "intake_hour" | "lead_hour" | "spot_check_hour",
   ip: string,
   maxRequests: number,
   windowSeconds: number,
@@ -44,7 +62,7 @@ export async function enforceScopedIpRateLimit(
       return {
         allowed: false,
         retryAfterSeconds: windowSeconds,
-        message: "Too many report submissions from this IP. Please try again shortly.",
+        message: getRateLimitMessage(scope, maxRequests, windowSeconds),
       };
     }
     recent.push(now);
@@ -77,10 +95,7 @@ export async function enforceScopedIpRateLimit(
     return {
       allowed: false,
       retryAfterSeconds: row.retry_after || 60,
-      message:
-        scope === "lead_hour"
-          ? `Rate limit reached (max ${maxRequests} saved reports per hour). Please wait before submitting again.`
-          : `Rate limit reached (max ${maxRequests} AI extractions per ${windowSeconds <= 60 ? "minute" : "hour"}). Use the manual form below or retry shortly.`,
+      message: getRateLimitMessage(scope, maxRequests, windowSeconds),
     };
   }
 

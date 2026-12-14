@@ -207,7 +207,7 @@ export function ResultsLedger({ report, onJumpToSave }: ResultsLedgerProps) {
               </div>
             </div>
 
-            <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 border-b border-[#E2E8F0] pb-2.5 font-mono text-[11px] text-[#475569]">
+            <div className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1 border-b border-[#E2E8F0] pb-2.5 font-mono text-[11px] text-[#475569] sm:flex sm:flex-wrap">
               <span>
                 Downgrade:{" "}
                 <strong className="text-[#0F172A]">
@@ -250,7 +250,49 @@ export function ResultsLedger({ report, onJumpToSave }: ResultsLedgerProps) {
               </p>
             )}
 
-            <div className="mt-3 overflow-x-auto">
+            {/* Mobile stacked cards for Top 3 models (prevents horizontal scroll at 375px) */}
+            <div className="mt-3 space-y-2 sm:hidden">
+              <p className="font-mono text-[11px] font-medium text-[#475569]">
+                Top 3 Qualifying Models
+              </p>
+              {line.topAlternatives.map((alt, altIndex) => (
+                <div
+                  key={alt.modelId}
+                  className={`rounded-md border border-[#E2E8F0] p-3 text-xs ${
+                    altIndex === 0 ? "bg-[#ECFDF5]/40" : "bg-[#F8FAFC]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-medium text-[#0F172A]">
+                      {alt.name}{" "}
+                      <span className="font-normal text-[#475569]">
+                        ({alt.providerLabel})
+                      </span>
+                    </span>
+                    {altIndex === 0 && (
+                      <span className="rounded border border-[#065F46]/30 bg-[#ECFDF5] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#065F46]">
+                        Best
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-1.5 flex items-center justify-between font-mono text-[11px] tabular-nums">
+                    <span className="uppercase text-[#475569]">
+                      {alt.qualityTier}
+                    </span>
+                    <span className="text-[#0F172A]">
+                      List {formatUsd(alt.monthlyStandardCost)} →{" "}
+                      <strong>{formatUsd(alt.monthlyEffectiveCost)}</strong>
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-[#475569]">
+                    {alt.tradeOff}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop table */}
+            <div className="mt-3 hidden overflow-x-auto sm:block">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] font-mono text-[11px] text-[#475569]">

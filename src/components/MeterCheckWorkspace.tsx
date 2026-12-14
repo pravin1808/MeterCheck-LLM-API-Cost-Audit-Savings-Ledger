@@ -35,6 +35,7 @@ import {
 import type { InferredFieldName } from "@/lib/intake/schema";
 import { ResultsLedger } from "./ResultsLedger";
 import { SaveReportPanel } from "./SaveReportPanel";
+import { LiveSpotCheckPanel } from "./LiveSpotCheckPanel";
 
 const STORAGE_KEY = "metercheck:workload-state:v1";
 
@@ -1420,7 +1421,7 @@ export function MeterCheckWorkspace() {
             />
             <section
               ref={saveSectionRef}
-              aria-labelledby="save-report-heading"
+              aria-label="Save and share audit report"
             >
               <SaveReportPanel
                 key={JSON.stringify(lines)}
@@ -1428,9 +1429,10 @@ export function MeterCheckWorkspace() {
                 report={report}
               />
             </section>
+            <LiveSpotCheckPanel />
           </>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs">
               <span className="text-[#475569]">
                 <strong className="font-mono uppercase text-[#0F172A]">
@@ -1455,6 +1457,7 @@ export function MeterCheckWorkspace() {
               </button>
             </div>
             <ResultsLedger report={samplePreviewReport} />
+            <LiveSpotCheckPanel />
           </div>
         )}
       </div>

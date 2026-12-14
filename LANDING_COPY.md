@@ -29,10 +29,10 @@ No workload data or prompt text is stored while you calculate. Drafts stay stric
 Every per-token rate, prompt-caching multiplier, and batch discount comes straight from official provider pricing pages verified on **2026-12-12** (`PRICING_SOURCES.md`), with zero AI guessing in the cost math. Real-world savings depend on your actual cache hit ratio (modeled conservatively at 90% read / 10% TTL refresh) and how closely your prompt lengths match your estimate.
 
 ### 3. Why are the five levers applied in a strict order?
-If a calculator recommends downgrading from an \$8/1M model to a \$0.15/1M model *and* also credits you for caching on the \$8/1M model, it double-counts dollars you wouldn't actually save. MeterCheck cascades **Model Downgrade → Prompt Caching → 24h Batch Pricing → Complexity Routing → Meterline 20%** strictly sequentially so every saved dollar adds up cleanly.
+If a calculator recommends downgrading from an $8/1M model to a $0.15/1M model *and* also credits you for caching on the $8/1M model, it double-counts dollars you wouldn't actually save. MeterCheck cascades **Model Downgrade → Prompt Caching → 24h Batch Pricing → Complexity Routing → Meterline 20%** strictly sequentially so every saved dollar adds up cleanly.
 
 ### 4. Do you use AI to calculate the savings?
 No. An LLM is used in **one place only**: converting optional plain-English descriptions into structured form fields, which you review and edit before calculating. Every model recommendation, quality-tier filter, and dollar figure runs in deterministic TypeScript code—and the whole tool works even if AI intake is turned off.
 
 ### 5. What happens if my setup is already efficient?
-We tell you honestly. Whenever total estimated savings are under \$50/month, MeterCheck skips the sales pitch and tells you switching likely isn't worth the engineering time—offering optional price-drop alerts if providers cut rates for your stack later.
+We tell you honestly. Whenever total estimated savings are under $50/month, MeterCheck skips the sales pitch and tells you switching likely isn't worth the engineering time—offering optional price-drop alerts if providers cut rates for your stack later.

@@ -12,7 +12,7 @@ For full verification (ESLint + TypeScript type-check + Vitest):
 npm run lint && npm run typecheck && npm test
 ```
 
-## Test Coverage Breakdown (24 tests across 7 files)
+## Test Coverage Breakdown (27 tests across 8 files)
 
 ### 1. Deterministic Cost Engine (`src/lib/cost-engine/engine.test.ts` — 8 tests)
 1. **Six-provider catalog completeness:** Verifies OpenAI, Anthropic, Google (Gemini), Mistral, DeepSeek, and Fireworks AI (hosted open-weight) each expose flagship, mid-tier, and smallest models.
@@ -51,3 +51,8 @@ npm run lint && npm run typecheck && npm test
 2. **Anthropic Console CSV import:** Verifies combining uncached input + `cache_read_input_tokens` into total average input tokens and repeated prefix share.
 3. **Legacy model mapping & inferred flags:** Maps legacy snapshots (`gpt-4o`, `claude-3-5-sonnet`) to current catalog IDs and tags `currentModelId` as inferred.
 4. **Malformed CSV safety:** Rejects empty files or missing required columns cleanly without throwing.
+
+### 8. Live Prompt Spot-Check API (`src/app/api/spot-check/route.test.ts` — 3 tests)
+1. **Prompt length cap:** Rejects prompts exceeding `400` characters with HTTP `400`.
+2. **Missing AI key handling:** Returns HTTP `503` cleanly when `GEMINI_API_KEY` is disabled.
+3. **Per-IP hourly rate limit:** Enforces the `3/hour` per-IP limit (`429`) without blocking separate IPs.

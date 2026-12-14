@@ -24,3 +24,13 @@
 **Learned:** Stacking full open fieldsets vertically hid the value proposition on first load; switching to a 2-column studio with an instant sample audit preview on the right and collapsible manual line rows makes the tool understandable in seconds without adding glossy AI visuals.
 **Stuck on:** Waiting on replies from developers/founders to schedule the 3 real LLM-user interviews.
 **Tomorrow:** Implement Bonus #1 (Live Prompt Spot-Check with tight per-IP & spend limits), refine mobile/results density, write `GTM.md` and `METRICS.md`, and run Customer Interview #1.
+
+## Day 3 — 2026-12-14
+**Hours worked:** 2.0
+**Shipped today:**
+- Built Bonus #1: Live Prompt Spot-Check (`POST /api/spot-check`, `src/lib/spot-check/runner.ts`, `LiveSpotCheckPanel.tsx`) comparing live `Gemini 4 Hydrogen` vs `Gemini 3.5 Flash-Lite` responses side-by-side with latency/cost readouts, 400-char prompt limit, `3/hour` per-IP limit, shared `< $5/day` Neon budget reservation, and 3 unit tests (27 total passing tests).
+- Polished mobile responsiveness and results density in `ResultsLedger.tsx` (stacked mobile Top-3 model cards eliminating horizontal table overflow at 375px, 2-column lever chip grid).
+- Wrote `GTM.md` (536 words) and `METRICS.md` (401 words) defining target CTO persona, zero-budget 100-user plan, Meterline-unique gateway benchmark moat, North Star metric, and pivot thresholds.
+**Learned:** Separating mobile Top-3 model cards from the desktop comparison table removes cramped horizontal scrolling on narrow viewports while keeping desktop comparison dense.
+**Stuck on:** Scheduling and completing all 3 real user interviews with LLM-paying engineers/founders.
+**Tomorrow:** Implement Bonus #3 (Price-Change Alerts + cron endpoint) and Bonus #4 (Embeddable `<script>` widget + `/embed`), polish `/r/[id]`, write `UNIT_ECONOMICS.md` + `ARCHITECTURE.md`, and complete customer interviews.

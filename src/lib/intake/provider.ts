@@ -2,13 +2,14 @@ import { callGeminiWithFallback } from "@/lib/llm/gemini";
 import { buildIntakeUserPrompt, INTAKE_SYSTEM_PROMPT } from "./prompt";
 import { parseIntakeJsonResponse, type IntakeOutput } from "./schema";
 
-const LLM_TIMEOUT_MS = 9_000;
+const LLM_TIMEOUT_MS = 7_500;
+const LLM_TOTAL_BUDGET_MS = 18_000;
 const MAX_OUTPUT_TOKENS = 1_600;
 
 const DEFAULT_GEMINI_INTAKE_MODELS = [
   "gemini-3.5-flash-lite",
   "gemini-flash-lite-latest",
-  "gemini-3.1-flash-lite",
+  "gemini-3.6-flash",
   "gemini-3.5-flash",
 ];
 
@@ -48,6 +49,7 @@ async function callGeminiIntake(
     maxOutputTokens: MAX_OUTPUT_TOKENS,
     responseMimeType: "application/json",
     timeoutMs: LLM_TIMEOUT_MS,
+    totalBudgetMs: LLM_TOTAL_BUDGET_MS,
   });
 
   if (!response.ok) {

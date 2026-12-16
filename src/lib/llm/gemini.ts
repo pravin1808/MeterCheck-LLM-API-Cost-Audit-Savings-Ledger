@@ -7,6 +7,7 @@ export interface GeminiCallOptions {
   maxOutputTokens: number;
   responseMimeType?: "application/json" | "text/plain";
   timeoutMs: number;
+  totalBudgetMs?: number;
   getCostPerAttemptUsd?: (
     model: string,
     promptTokens: number,
@@ -80,6 +81,7 @@ export async function callGeminiWithFallback(
   options: GeminiCallOptions,
 ): Promise<GeminiCallResult> {
   const totalStart = Date.now();
+  const totalBudgetMs = options.totalBudgetMs ?? 18_000;
   let totalCostUsd = 0;
   let lastErrorCode: "timeout" | "upstream_error" | "empty_response" =
     "upstream_error";
@@ -87,10 +89,21 @@ export async function callGeminiWithFallback(
   let lastStatus: number | null = null;
   let lastModel = options.models[0] ?? "gemini-3.5-flash-lite";
 
-  for (const model of options.models) {
+  for (const [attemptIndex, model] of options.models.entries()) {
+    const remainingBudgetMs = totalBudgetMs - (Date.now() - totalStart);
+    if (attemptIndex > 0 && remainingBudgetMs <= 500) {
+      lastErrorCode = "timeout";
+      lastMessage = "AI request exceeded time budget across fallbacks.";
+      break;
+    }
+
     lastModel = model;
+    const attemptTimeoutMs = Math.max(
+      250,
+      Math.min(options.timeoutMs, remainingBudgetMs),
+    );
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), options.timeoutMs);
+    const timeout = setTimeout(() => controller.abort(), attemptTimeoutMs);
 
     try {
       const generationConfig: Record<string, unknown> = {

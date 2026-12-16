@@ -6,7 +6,8 @@ export const SPOT_CHECK_MAX_OUTPUT_TOKENS = 900;
 export const SPOT_CHECK_WORST_CASE_USD = 0.015;
 export const SPOT_CHECK_HOURLY_MAX = 3;
 
-const SPOT_CHECK_TIMEOUT_MS = 11_000;
+const SPOT_CHECK_TIMEOUT_MS = 6_500;
+const SPOT_CHECK_TOTAL_BUDGET_MS = 16_000;
 const SPOT_CHECK_SYSTEM_PROMPT =
   "Respond clearly and concisely in 120 words or fewer.";
 
@@ -64,6 +65,7 @@ async function runSideSpotCheck(params: {
     temperature: 0.2,
     maxOutputTokens: SPOT_CHECK_MAX_OUTPUT_TOKENS,
     timeoutMs: SPOT_CHECK_TIMEOUT_MS,
+    totalBudgetMs: SPOT_CHECK_TOTAL_BUDGET_MS,
     getCostPerAttemptUsd: (_model, inTok, outTok) =>
       (inTok * params.inRatePer1M + outTok * params.outRatePer1M) / 1_000_000,
   });
@@ -110,7 +112,7 @@ export async function runLiveSpotCheck(
   const [left, right] = await Promise.all([
     runSideSpotCheck({
       roleLabel: "Mid-Tier Baseline",
-      models: ["gemini-3.5-flash", "gemini-3.7-flash", "gemini-4-hydrogen"],
+      models: ["gemini-3.5-flash", "gemini-3.6-flash"],
       displayName: "Gemini Mid-Tier Flash",
       rateLabel: "$1.50 / $7.50 ref",
       inRatePer1M: 1.5,

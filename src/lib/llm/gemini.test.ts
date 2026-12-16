@@ -119,4 +119,32 @@ describe("callGeminiWithFallback", () => {
       expect(result.errorCode).toBe("upstream_error");
     }
   });
+
+  it("stops retrying once totalBudgetMs is exhausted", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation(
+        () =>
+          new Promise((resolve) =>
+            setTimeout(() => resolve(new Response("Busy", { status: 503 })), 75),
+          ),
+      );
+
+    const result = await callGeminiWithFallback({
+      apiKey: "test-key",
+      models: ["gemini-3.5-flash-lite", "gemini-flash-lite-latest"],
+      systemPrompt: "Classify.",
+      userPrompt: "Test",
+      temperature: 0.2,
+      maxOutputTokens: 200,
+      timeoutMs: 550,
+      totalBudgetMs: 550,
+    });
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.errorCode).toBe("timeout");
+    }
+  });
 });

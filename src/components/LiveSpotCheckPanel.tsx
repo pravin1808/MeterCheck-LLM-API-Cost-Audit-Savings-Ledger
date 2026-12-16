@@ -113,8 +113,8 @@ export function LiveSpotCheckPanel() {
             Test one real prompt side-by-side before switching tiers
           </h3>
           <p className="mt-0.5 text-xs text-[#475569]">
-            Compares live mid-tier (<code className="font-mono">Gemini 4 Hydrogen</code>) vs
-            lower-cost (<code className="font-mono">Gemini 3.5 Flash-Lite</code>) responses.
+            Compares live mid-tier (<code className="font-mono">Gemini Flash</code>) vs
+            lower-cost (<code className="font-mono">Gemini Flash-Lite</code>) responses.
             Capped at 400 chars &amp; 3 runs/hour per IP.
           </p>
         </div>

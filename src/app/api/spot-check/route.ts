@@ -11,6 +11,8 @@ import {
   runLiveSpotCheck,
 } from "@/lib/spot-check/runner";
 
+export const maxDuration = 30;
+
 function getClientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {

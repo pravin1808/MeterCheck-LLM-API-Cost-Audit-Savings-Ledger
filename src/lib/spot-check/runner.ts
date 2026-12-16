@@ -1,9 +1,14 @@
 import { z } from "zod";
+import { callGeminiWithFallback } from "@/lib/llm/gemini";
 
 export const MAX_SPOT_CHECK_PROMPT_CHARS = 400;
 export const SPOT_CHECK_MAX_OUTPUT_TOKENS = 900;
 export const SPOT_CHECK_WORST_CASE_USD = 0.015;
 export const SPOT_CHECK_HOURLY_MAX = 3;
+
+const SPOT_CHECK_TIMEOUT_MS = 11_000;
+const SPOT_CHECK_SYSTEM_PROMPT =
+  "Respond clearly and concisely in 120 words or fewer.";
 
 export const SpotCheckRequestSchema = z.object({
   prompt: z
@@ -41,123 +46,51 @@ export type SpotCheckResult =
       totalCostUsd: number;
     };
 
-async function runGeminiSingleSpotCheck(params: {
+async function runSideSpotCheck(params: {
   roleLabel: string;
-  modelId: string;
-  modelName: string;
+  models: string[];
+  displayName: string;
   rateLabel: string;
   inRatePer1M: number;
   outRatePer1M: number;
   prompt: string;
   apiKey: string;
 }): Promise<SpotCheckModelOutput> {
-  const start = Date.now();
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10_000);
+  const result = await callGeminiWithFallback({
+    apiKey: params.apiKey,
+    models: params.models,
+    systemPrompt: SPOT_CHECK_SYSTEM_PROMPT,
+    userPrompt: params.prompt,
+    temperature: 0.2,
+    maxOutputTokens: SPOT_CHECK_MAX_OUTPUT_TOKENS,
+    timeoutMs: SPOT_CHECK_TIMEOUT_MS,
+    getCostPerAttemptUsd: (_model, inTok, outTok) =>
+      (inTok * params.inRatePer1M + outTok * params.outRatePer1M) / 1_000_000,
+  });
 
-  try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(params.modelId)}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": params.apiKey,
-        },
-        signal: controller.signal,
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [
-              {
-                text: "Respond clearly and concisely in 120 words or fewer.",
-              },
-            ],
-          },
-          contents: [{ role: "user", parts: [{ text: params.prompt }] }],
-          generationConfig: {
-            temperature: 0.2,
-            maxOutputTokens: SPOT_CHECK_MAX_OUTPUT_TOKENS,
-          },
-        }),
-      },
-    );
-
-    const latencyMs = Date.now() - start;
-    if (!response.ok) {
-      return {
-        roleLabel: params.roleLabel,
-        modelId: params.modelId,
-        modelName: params.modelName,
-        rateLabel: params.rateLabel,
-        ok: false,
-        answer: `Provider returned HTTP ${response.status} (transient demand spike).`,
-        latencyMs,
-        estimatedCostUsd: 0,
-      };
-    }
-
-    const payload = (await response.json()) as {
-      candidates?: Array<{
-        content?: { parts?: Array<{ text?: string }> };
-      }>;
-      usageMetadata?: {
-        promptTokenCount?: number;
-        candidatesTokenCount?: number;
-        thoughtsTokenCount?: number;
-      };
-    };
-
-    const inTokens = payload.usageMetadata?.promptTokenCount ?? 150;
-    const outTokens =
-      (payload.usageMetadata?.candidatesTokenCount ?? 150) +
-      (payload.usageMetadata?.thoughtsTokenCount ?? 0);
-    const estimatedCostUsd =
-      (inTokens * params.inRatePer1M + outTokens * params.outRatePer1M) /
-      1_000_000;
-
-    const text =
-      payload.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
-    if (!text) {
-      return {
-        roleLabel: params.roleLabel,
-        modelId: params.modelId,
-        modelName: params.modelName,
-        rateLabel: params.rateLabel,
-        ok: false,
-        answer: "Model returned an empty completion.",
-        latencyMs,
-        estimatedCostUsd,
-      };
-    }
-
+  if (!result.ok) {
     return {
       roleLabel: params.roleLabel,
-      modelId: params.modelId,
-      modelName: params.modelName,
-      rateLabel: params.rateLabel,
-      ok: true,
-      answer: text,
-      latencyMs,
-      estimatedCostUsd,
-    };
-  } catch (err) {
-    const latencyMs = Date.now() - start;
-    const isTimeout = err instanceof Error && err.name === "AbortError";
-    return {
-      roleLabel: params.roleLabel,
-      modelId: params.modelId,
-      modelName: params.modelName,
+      modelId: result.modelUsed,
+      modelName: params.displayName,
       rateLabel: params.rateLabel,
       ok: false,
-      answer: isTimeout
-        ? "Request timed out after 10s."
-        : "Could not reach model endpoint.",
-      latencyMs,
-      estimatedCostUsd: 0.001,
+      answer: result.message,
+      latencyMs: result.latencyMs,
+      estimatedCostUsd: result.totalCostUsd,
     };
-  } finally {
-    clearTimeout(timeout);
   }
+
+  return {
+    roleLabel: params.roleLabel,
+    modelId: result.modelUsed,
+    modelName: params.displayName,
+    rateLabel: params.rateLabel,
+    ok: true,
+    answer: result.text,
+    latencyMs: result.latencyMs,
+    estimatedCostUsd: result.totalCostUsd,
+  };
 }
 
 export async function runLiveSpotCheck(
@@ -175,20 +108,24 @@ export async function runLiveSpotCheck(
   }
 
   const [left, right] = await Promise.all([
-    runGeminiSingleSpotCheck({
+    runSideSpotCheck({
       roleLabel: "Mid-Tier Baseline",
-      modelId: "gemini-4-hydrogen",
-      modelName: "Gemini 4 Hydrogen",
-      rateLabel: "$1.50 / $7.50 per 1M",
+      models: ["gemini-3.5-flash", "gemini-3.7-flash", "gemini-4-hydrogen"],
+      displayName: "Gemini Mid-Tier Flash",
+      rateLabel: "$1.50 / $7.50 ref",
       inRatePer1M: 1.5,
       outRatePer1M: 7.5,
       prompt,
       apiKey: geminiKey,
     }),
-    runGeminiSingleSpotCheck({
+    runSideSpotCheck({
       roleLabel: "Lower-Cost Option",
-      modelId: "gemini-3.5-flash-lite",
-      modelName: "Gemini 3.5 Flash-Lite",
+      models: [
+        "gemini-3.5-flash-lite",
+        "gemini-flash-lite-latest",
+        "gemini-3.1-flash-lite",
+      ],
+      displayName: "Gemini Flash-Lite",
       rateLabel: "$0.30 / $2.50 per 1M",
       inRatePer1M: 0.3,
       outRatePer1M: 2.5,

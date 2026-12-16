@@ -12,7 +12,7 @@ For full verification (ESLint + TypeScript type-check + Vitest):
 npm run lint && npm run typecheck && npm test
 ```
 
-## Test Coverage Breakdown (32 tests across 10 files)
+## Test Coverage Breakdown (35 tests across 11 files)
 
 ### 1. Deterministic Cost Engine (`src/lib/cost-engine/engine.test.ts` — 8 tests)
 1. **Six-provider catalog completeness:** Verifies OpenAI, Anthropic, Google (Gemini), Mistral, DeepSeek, and Fireworks AI (hosted open-weight) each expose flagship, mid-tier, and smallest models.
@@ -65,3 +65,8 @@ npm run lint && npm run typecheck && npm test
 ### 10. Price-Change Alerts Cron API (`src/app/api/alerts/recheck/route.test.ts` — 2 tests)
 1. **Cron bearer authentication:** Rejects unauthorized `GET /api/alerts/recheck` calls with HTTP `401` when `CRON_SECRET` is configured.
 2. **Unconfigured database handling:** Returns HTTP `503` cleanly when `DATABASE_URL` is absent.
+
+### 11. Shared Gemini Fallback Client (`src/lib/llm/gemini.test.ts` — 3 tests)
+1. **HTTP 503 fallback & thought-part filtering:** Confirms `callGeminiWithFallback` transparently retries onto secondary Flash-Lite endpoints on `503` and ignores internal `thought: true` response parts.
+2. **Timeout retry & `thinkingBudget: 0` guard:** Verifies `AbortError` timeouts retry the next model in the chain and automatically apply `thinkingConfig: { thinkingBudget: 0 }` on non-lite reasoning models.
+3. **Fail-fast auth handling:** Ensures `401`/`403` errors abort immediately without wasting fallback retries.

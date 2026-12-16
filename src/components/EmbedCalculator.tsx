@@ -152,7 +152,7 @@ export function EmbedCalculator({
             <rect x="8.5" y="7" width="3" height="9" fill="#10B981" />
             <rect x="13" y="4" width="3" height="12" fill="#FFFFFF" />
           </svg>
-          <span className="font-mono text-xs font-semibold tracking-tight">
+          <span className="text-xs font-semibold tracking-tight">
             MeterCheck
           </span>
           <span className="text-[11px] text-slate-300">
@@ -164,7 +164,7 @@ export function EmbedCalculator({
           href={fullAppHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-emerald-300 hover:text-white"
+          className="inline-flex items-center gap-1 text-xs font-medium text-emerald-300 hover:text-white"
         >
           <span>Full Multi-Line Audit</span>
           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -176,7 +176,7 @@ export function EmbedCalculator({
         <div className="sm:col-span-2">
           <label
             htmlFor="embed-model"
-            className="block font-mono text-[11px] font-medium uppercase tracking-wider text-[#475569]"
+            className="block text-xs font-medium text-[#475569]"
           >
             Current Model
           </label>
@@ -205,7 +205,7 @@ export function EmbedCalculator({
           <div className="flex items-center justify-between gap-2">
             <label
               htmlFor="embed-requests"
-              className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#475569]"
+              className="text-xs font-medium text-[#475569]"
             >
               Requests / Month
             </label>
@@ -215,7 +215,7 @@ export function EmbedCalculator({
                   key={preset.label}
                   type="button"
                   onClick={() => setRequestsPerMonth(preset.value)}
-                  className={`cursor-pointer rounded border px-1.5 py-0.5 font-mono text-[10px] ${
+                  className={`cursor-pointer rounded border px-1.5 py-0.5 text-[11px] font-medium ${
                     requestsPerMonth === preset.value
                       ? "border-[#0F172A] bg-[#0F172A] text-white"
                       : "border-[#CBD5E1] bg-white text-[#475569] hover:border-[#0F172A]"
@@ -233,7 +233,7 @@ export function EmbedCalculator({
             max={1_000_000_000}
             value={requestsPerMonth}
             onChange={(e) => setRequestsPerMonth(Number(e.target.value) || 0)}
-            className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1.5 font-mono text-xs tabular-nums text-[#0F172A] focus:border-[#0F172A] focus:outline-none"
+            className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs font-medium tabular-nums text-[#0F172A] focus:border-[#0F172A] focus:outline-none"
           />
         </div>
 
@@ -241,7 +241,7 @@ export function EmbedCalculator({
           <div>
             <label
               htmlFor="embed-in-tokens"
-              className="block font-mono text-[11px] font-medium uppercase tracking-wider text-[#475569]"
+              className="block text-xs font-medium text-[#475569]"
             >
               Avg Input Tok
             </label>
@@ -252,13 +252,13 @@ export function EmbedCalculator({
               max={1_000_000}
               value={avgInputTokens}
               onChange={(e) => setAvgInputTokens(Number(e.target.value) || 0)}
-              className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1.5 font-mono text-xs tabular-nums text-[#0F172A] focus:border-[#0F172A] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs font-medium tabular-nums text-[#0F172A] focus:border-[#0F172A] focus:outline-none"
             />
           </div>
           <div>
             <label
               htmlFor="embed-out-tokens"
-              className="block font-mono text-[11px] font-medium uppercase tracking-wider text-[#475569]"
+              className="block text-xs font-medium text-[#475569]"
             >
               Avg Output Tok
             </label>
@@ -269,7 +269,7 @@ export function EmbedCalculator({
               max={500_000}
               value={avgOutputTokens}
               onChange={(e) => setAvgOutputTokens(Number(e.target.value) || 0)}
-              className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1.5 font-mono text-xs tabular-nums text-[#0F172A] focus:border-[#0F172A] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs font-medium tabular-nums text-[#0F172A] focus:border-[#0F172A] focus:outline-none"
             />
           </div>
         </div>
@@ -277,7 +277,7 @@ export function EmbedCalculator({
         <div>
           <label
             htmlFor="embed-task"
-            className="block font-mono text-[11px] font-medium uppercase tracking-wider text-[#475569]"
+            className="block text-xs font-medium text-[#475569]"
           >
             Task Type
           </label>
@@ -298,7 +298,7 @@ export function EmbedCalculator({
         <div>
           <label
             htmlFor="embed-quality"
-            className="block font-mono text-[11px] font-medium uppercase tracking-wider text-[#475569]"
+            className="block text-xs font-medium text-[#475569]"
           >
             Quality Requirement
           </label>
@@ -319,7 +319,7 @@ export function EmbedCalculator({
         <div>
           <label
             htmlFor="embed-prefix"
-            className="block font-mono text-[11px] font-medium uppercase tracking-wider text-[#475569]"
+            className="block text-xs font-medium text-[#475569]"
           >
             Repeated Prefix: {Math.round(repeatedPrefixShare * 100)}%
           </label>
@@ -340,7 +340,7 @@ export function EmbedCalculator({
         <div>
           <label
             htmlFor="embed-batch"
-            className="block font-mono text-[11px] font-medium uppercase tracking-wider text-[#475569]"
+            className="block text-xs font-medium text-[#475569]"
           >
             Can Wait 24h (Batch): {Math.round(batchEligibleShare * 100)}%
           </label>
@@ -363,26 +363,26 @@ export function EmbedCalculator({
       <div className="space-y-3 p-4">
         <div className="grid grid-cols-3 divide-x divide-[#E2E8F0] rounded-md border border-[#CBD5E1] bg-white">
           <div className="p-2.5 sm:p-3">
-            <p className="font-mono text-[10px] uppercase text-[#475569]">
+            <p className="text-[11px] font-medium text-[#475569]">
               Current / Mo
             </p>
-            <p className="mt-0.5 font-mono text-base font-semibold tabular-nums text-[#BE123C] sm:text-lg">
+            <p className="mt-0.5 text-base font-bold tracking-tight tabular-nums text-[#BE123C] sm:text-lg">
               {formatUsd(totals.currentMonthlySpend)}
             </p>
           </div>
           <div className="p-2.5 sm:p-3">
-            <p className="font-mono text-[10px] uppercase text-[#475569]">
+            <p className="text-[11px] font-medium text-[#475569]">
               Optimized / Mo
             </p>
-            <p className="mt-0.5 font-mono text-base font-semibold tabular-nums text-[#0F172A] sm:text-lg">
+            <p className="mt-0.5 text-base font-bold tracking-tight tabular-nums text-[#0F172A] sm:text-lg">
               {formatUsd(totals.optimizedMonthlySpend)}
             </p>
           </div>
           <div className="bg-[#ECFDF5] p-2.5 sm:p-3">
-            <p className="font-mono text-[10px] uppercase text-[#065F46]">
+            <p className="text-[11px] font-medium text-[#065F46]">
               Annual Savings
             </p>
-            <p className="mt-0.5 font-mono text-base font-semibold tabular-nums text-[#065F46] sm:text-lg">
+            <p className="mt-0.5 text-base font-bold tracking-tight tabular-nums text-[#065F46] sm:text-lg">
               {formatUsd(totals.annualSavings)}
             </p>
           </div>
@@ -391,20 +391,20 @@ export function EmbedCalculator({
         {primaryLine && (
           <div className="space-y-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-medium text-[#0F172A]">
+              <span className="font-medium text-[#0F172A]">
                 {primaryLine.currentModel.name} →{" "}
                 <strong className="text-[#065F46]">
                   {primaryLine.recommendedModel.name}
                 </strong>
               </span>
-              <span className="font-mono text-[11px] font-semibold tabular-nums text-[#065F46]">
+              <span className="font-semibold tabular-nums text-[#065F46]">
                 Save {formatUsd(totals.monthlySavings)}/mo
               </span>
             </div>
-            <p className="text-[11px] leading-relaxed text-[#475569]">
+            <p className="text-xs leading-relaxed text-[#475569]">
               {primaryLine.reason}
             </p>
-            <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-[#E2E8F0] pt-2 font-mono text-[10px] text-[#475569]">
+            <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-[#E2E8F0] pt-2 text-[11px] tabular-nums text-[#475569]">
               <span>Downgrade: −{formatUsd(totals.levers.downgrade)}</span>
               <span>Cache: −{formatUsd(totals.levers.caching)}</span>
               <span>Batch: −{formatUsd(totals.levers.batch)}</span>
@@ -417,14 +417,14 @@ export function EmbedCalculator({
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-          <span className="font-mono text-[10px] text-[#475569]">
+          <span className="text-[11px] text-[#475569]">
             Deterministic math · Zero AI guessing · Dec 2026 prices
           </span>
           <a
             href={fullAppHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#065F46] px-3.5 py-1.5 font-mono text-xs font-medium text-white transition-colors hover:bg-[#047857]"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#065F46] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#047857]"
           >
             <span>Add More Lines or Upload CSV</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

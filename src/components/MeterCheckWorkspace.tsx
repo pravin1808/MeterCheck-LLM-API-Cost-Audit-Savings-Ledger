@@ -282,7 +282,7 @@ function formatUsd(amount: number): string {
 
 function InferredBadge() {
   return (
-    <span className="ml-1.5 rounded border border-[#F59E0B]/50 bg-[#FFFBEB] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide text-[#B45309]">
+    <span className="ml-1.5 rounded border border-[#F59E0B]/50 bg-[#FFFBEB] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#B45309]">
       Inferred
     </span>
   );
@@ -685,7 +685,7 @@ export function MeterCheckWorkspace() {
             </form>
 
             <div className="mt-5 border-t border-[#E2E8F0] pt-4">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#475569]">
+              <p className="text-xs font-medium text-[#475569]">
                 Or test a realistic scenario instantly
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -694,7 +694,7 @@ export function MeterCheckWorkspace() {
                     key={preset.id}
                     type="button"
                     onClick={() => handleApplyScenario(preset.id)}
-                    className="cursor-pointer rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 font-mono text-[11px] text-[#0F172A] transition-colors hover:border-[#0F172A] hover:bg-white"
+                    className="cursor-pointer rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] transition-colors hover:border-[#0F172A] hover:bg-white"
                   >
                     {preset.title}
                   </button>
@@ -709,11 +709,11 @@ export function MeterCheckWorkspace() {
           <form onSubmit={handleCalculateAudit} className="p-4 sm:p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span className="font-mono text-xs font-semibold tabular-nums text-[#0F172A]">
+                <span className="text-xs font-semibold tabular-nums text-[#0F172A]">
                   Est. Current: {formatUsd(liveDraftMonthlyTotal)}/mo
                 </span>
                 {totalInferredCount > 0 && (
-                  <span className="ml-2 font-mono text-[11px] text-[#B45309]">
+                  <span className="ml-2 text-xs font-medium text-[#B45309]">
                     ({totalInferredCount} inferred)
                   </span>
                 )}
@@ -723,7 +723,7 @@ export function MeterCheckWorkspace() {
                 <button
                   type="button"
                   onClick={handleAddLine}
-                  className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1 font-mono text-xs font-medium text-[#0F172A] hover:border-[#0F172A]"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F172A] hover:border-[#0F172A]"
                 >
                   <Plus className="h-3 w-3" aria-hidden="true" />
                   <span>Add</span>
@@ -732,7 +732,7 @@ export function MeterCheckWorkspace() {
                   type="button"
                   onClick={handleReset}
                   title="Reset workload to defaults"
-                  className="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 font-mono text-xs text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
                 >
                   <RotateCcw className="h-3 w-3" aria-hidden="true" />
                   <span>Reset</span>
@@ -774,19 +774,19 @@ export function MeterCheckWorkspace() {
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[11px] font-semibold text-[#475569]">
+                          <span className="text-[11px] font-semibold tabular-nums text-[#475569]">
                             {String(index + 1).padStart(2, "0")}
                           </span>
                           <span className="truncate text-xs font-semibold text-[#0F172A]">
                             {line.label}
                           </span>
                           {line.inferredFields.length > 0 && (
-                            <span className="rounded bg-[#FFFBEB] px-1.5 py-0.5 font-mono text-[10px] text-[#B45309]">
+                            <span className="rounded bg-[#FFFBEB] px-1.5 py-0.5 text-[10px] font-semibold text-[#B45309]">
                               {line.inferredFields.length} inferred
                             </span>
                           )}
                         </div>
-                        <p className="mt-0.5 truncate font-mono text-[11px] text-[#475569]">
+                        <p className="mt-0.5 truncate text-xs tabular-nums text-[#475569]">
                           {currentModel?.name ?? line.currentModelId} ·{" "}
                           {line.requestsPerMonth.toLocaleString()} reqs ·{" "}
                           <strong className="text-[#0F172A]">
@@ -1006,7 +1006,7 @@ export function MeterCheckWorkspace() {
                                       ["requestsPerMonth"],
                                     )
                                   }
-                                  className="cursor-pointer rounded border border-[#E2E8F0] px-1.5 py-0.5 font-mono text-[10px] text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A]"
+                                  className="cursor-pointer rounded border border-[#E2E8F0] px-1.5 py-0.5 text-[11px] font-medium text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A]"
                                 >
                                   {vp.label}
                                 </button>
@@ -1032,7 +1032,7 @@ export function MeterCheckWorkspace() {
                                 ["requestsPerMonth"],
                               )
                             }
-                            className="mt-1 w-full rounded border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 font-mono text-xs tabular-nums text-[#0F172A] focus:border-[#0F172A] focus:bg-white focus:outline-none"
+                            className="mt-1 w-full rounded border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-medium tabular-nums text-[#0F172A] focus:border-[#0F172A] focus:bg-white focus:outline-none"
                           />
                         </div>
 
@@ -1056,7 +1056,7 @@ export function MeterCheckWorkspace() {
                                       ["avgInputTokens", "avgOutputTokens"],
                                     )
                                   }
-                                  className="cursor-pointer rounded border border-[#E2E8F0] px-1.5 py-0.5 font-mono text-[10px] text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A]"
+                                  className="cursor-pointer rounded border border-[#E2E8F0] px-1.5 py-0.5 text-[11px] font-medium text-[#475569] hover:border-[#0F172A] hover:text-[#0F172A]"
                                 >
                                   {tp.label}
                                 </button>
@@ -1094,7 +1094,7 @@ export function MeterCheckWorkspace() {
                                     ["avgInputTokens"],
                                   )
                                 }
-                                className="mt-1 w-full rounded border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 font-mono text-xs tabular-nums text-[#0F172A] focus:border-[#0F172A] focus:bg-white focus:outline-none"
+                                className="mt-1 w-full rounded border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-medium tabular-nums text-[#0F172A] focus:border-[#0F172A] focus:bg-white focus:outline-none"
                               />
                             </div>
                             <div>
@@ -1126,7 +1126,7 @@ export function MeterCheckWorkspace() {
                                     ["avgOutputTokens"],
                                   )
                                 }
-                                className="mt-1 w-full rounded border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 font-mono text-xs tabular-nums text-[#0F172A] focus:border-[#0F172A] focus:bg-white focus:outline-none"
+                                className="mt-1 w-full rounded border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-medium tabular-nums text-[#0F172A] focus:border-[#0F172A] focus:bg-white focus:outline-none"
                               />
                             </div>
                           </div>
@@ -1144,7 +1144,7 @@ export function MeterCheckWorkspace() {
                                   "repeatedPrefixShare",
                                 ) && <InferredBadge />}
                               </label>
-                              <span className="font-mono tabular-nums text-[#0F172A]">
+                              <span className="font-semibold tabular-nums text-[#0F172A]">
                                 {Math.round(line.repeatedPrefixShare * 100)}%
                               </span>
                             </div>
@@ -1167,7 +1167,7 @@ export function MeterCheckWorkspace() {
                               }
                               className="mt-1.5 w-full accent-[#065F46]"
                             />
-                            <p className="font-mono text-[10px] text-[#475569]">
+                            <p className="text-[11px] text-[#475569]">
                               {!supportsCaching ? (
                                 "Model omits cache rate"
                               ) : line.repeatedPrefixShare === 0 ? (
@@ -1197,7 +1197,7 @@ export function MeterCheckWorkspace() {
                                   "batchEligibleShare",
                                 ) && <InferredBadge />}
                               </label>
-                              <span className="font-mono tabular-nums text-[#0F172A]">
+                              <span className="font-semibold tabular-nums text-[#0F172A]">
                                 {Math.round(line.batchEligibleShare * 100)}%
                               </span>
                             </div>
@@ -1220,7 +1220,7 @@ export function MeterCheckWorkspace() {
                               }
                               className="mt-1.5 w-full accent-[#065F46]"
                             />
-                            <p className="font-mono text-[10px] text-[#475569]">
+                            <p className="text-[11px] text-[#475569]">
                               Batch API eligible
                             </p>
                           </div>
@@ -1264,7 +1264,7 @@ export function MeterCheckWorkspace() {
               <span className="text-xs font-medium text-[#0F172A]">
                 Choose a `.csv` usage export
               </span>
-              <span className="font-mono text-[11px] text-[#475569]">
+              <span className="text-xs text-[#475569]">
                 Parsed locally in your browser
               </span>
               <input
@@ -1301,7 +1301,7 @@ export function MeterCheckWorkspace() {
             </div>
 
             <div className="border-t border-[#E2E8F0] pt-3">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#475569]">
+              <p className="text-xs font-medium text-[#475569]">
                 Sample exports (1-click test)
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -1311,7 +1311,7 @@ export function MeterCheckWorkspace() {
                     setCsvText(SAMPLE_OPENAI_CSV);
                     handleCsvTextImport(SAMPLE_OPENAI_CSV);
                   }}
-                  className="cursor-pointer rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 font-mono text-[11px] text-[#0F172A] hover:border-[#0F172A] hover:bg-white"
+                  className="cursor-pointer rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] hover:bg-white"
                 >
                   Load OpenAI Sample CSV
                 </button>
@@ -1321,7 +1321,7 @@ export function MeterCheckWorkspace() {
                     setCsvText(SAMPLE_ANTHROPIC_CSV);
                     handleCsvTextImport(SAMPLE_ANTHROPIC_CSV);
                   }}
-                  className="cursor-pointer rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 font-mono text-[11px] text-[#0F172A] hover:border-[#0F172A] hover:bg-white"
+                  className="cursor-pointer rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:border-[#0F172A] hover:bg-white"
                 >
                   Load Anthropic Sample CSV
                 </button>
@@ -1341,7 +1341,7 @@ export function MeterCheckWorkspace() {
                 aria-hidden="true"
               />
               <div>
-                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#B45309]">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#B45309]">
                   Step 2 · Human Review Required
                 </p>
                 <h2 className="mt-0.5 text-base font-semibold text-[#0F172A]">
@@ -1349,7 +1349,7 @@ export function MeterCheckWorkspace() {
                 </h2>
                 <p className="mt-1 text-xs text-[#475569]">
                   Edit any line on the left where fields are marked{" "}
-                  <span className="rounded bg-[#FFFBEB] px-1 font-mono text-[#B45309]">
+                  <span className="rounded bg-[#FFFBEB] px-1.5 py-0.5 font-semibold text-[#B45309]">
                     Inferred
                   </span>
                   , then run the deterministic cost engine.
@@ -1369,7 +1369,7 @@ export function MeterCheckWorkspace() {
                       <p className="font-semibold text-[#0F172A]">
                         {i + 1}. {line.label}
                       </p>
-                      <p className="mt-0.5 font-mono text-[11px] text-[#475569]">
+                      <p className="mt-0.5 text-xs tabular-nums text-[#475569]">
                         {m?.name ?? line.currentModelId} ·{" "}
                         {line.requestsPerMonth.toLocaleString()} req/mo ·{" "}
                         {line.avgInputTokens} in / {line.avgOutputTokens} out ·{" "}
@@ -1382,7 +1382,7 @@ export function MeterCheckWorkspace() {
                         setActiveTab("manual");
                         setExpandedLineId(line.id);
                       }}
-                      className="cursor-pointer rounded border border-[#CBD5E1] bg-white px-2.5 py-1 font-mono text-[11px] text-[#0F172A] hover:border-[#0F172A]"
+                      className="cursor-pointer rounded border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F172A] hover:border-[#0F172A]"
                     >
                       Edit Line
                     </button>
@@ -1392,9 +1392,9 @@ export function MeterCheckWorkspace() {
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <span className="font-mono text-xs text-[#475569]">
+              <span className="text-xs text-[#475569]">
                 Est. current baseline:{" "}
-                <strong className="text-[#0F172A]">
+                <strong className="tabular-nums text-[#0F172A]">
                   {formatUsd(liveDraftMonthlyTotal)}/mo
                 </strong>
               </span>
@@ -1432,7 +1432,7 @@ export function MeterCheckWorkspace() {
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs">
               <span className="text-[#475569]">
-                <strong className="font-mono uppercase text-[#0F172A]">
+                <strong className="font-semibold text-[#0F172A]">
                   Sample Preview:
                 </strong>{" "}
                 Showing an example SaaS audit. Enter your setup on the left or{" "}
@@ -1448,7 +1448,7 @@ export function MeterCheckWorkspace() {
               <button
                 type="button"
                 onClick={() => setActiveTab("manual")}
-                className="cursor-pointer font-mono text-[11px] font-medium text-[#0F172A] hover:underline"
+                className="cursor-pointer text-xs font-medium text-[#0F172A] hover:underline"
               >
                 Edit inputs →
               </button>

@@ -102,11 +102,11 @@ export default async function PublicReportPage({
             </svg>
             <Link
               href="/"
-              className="font-mono text-sm font-semibold tracking-tight text-[#0F172A]"
+              className="text-[15px] font-semibold tracking-tight text-[#0F172A]"
             >
               MeterCheck
             </Link>
-            <span className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 font-mono text-[11px] text-[#475569]">
+            <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 font-mono text-[11px] text-[#475569]">
               Audit #{publicReport.id}
             </span>
           </div>
@@ -115,7 +115,7 @@ export default async function PublicReportPage({
             <PublicReportActions reportId={publicReport.id} />
             <Link
               href="/"
-              className="print:hidden rounded-md bg-[#0F172A] px-3.5 py-1.5 font-mono text-xs font-medium text-white transition-colors hover:bg-[#1E293B]"
+              className="print:hidden rounded-md bg-[#0F172A] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#1E293B]"
             >
               Audit Your Stack →
             </Link>
@@ -126,7 +126,7 @@ export default async function PublicReportPage({
       <main className="mx-auto max-w-5xl space-y-5 px-4 py-6 sm:px-6 sm:py-8 print:px-0 print:py-4">
         <div className="flex flex-col justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-white px-5 py-4 text-xs shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:flex-row sm:items-center print:shadow-none">
           <div className="space-y-1">
-            <h1 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#065F46]">
+            <h1 className="text-xs font-semibold uppercase tracking-wide text-[#065F46]">
               Sanitized Public Snapshot · Zero PII Exposed
             </h1>
             <p className="text-[#475569]">
@@ -134,9 +134,9 @@ export default async function PublicReportPage({
               Only workload structure, token math, and savings appear here.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#334155] sm:shrink-0 sm:flex-col sm:items-end">
-            <span>Audited {formattedDate}</span>
-            <span className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[#475569]">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#334155] sm:shrink-0 sm:flex-col sm:items-end">
+            <span className="font-medium">Audited {formattedDate}</span>
+            <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 text-[11px] font-medium text-[#475569]">
               {providersAudited.join(" · ")}
             </span>
           </div>
@@ -161,7 +161,7 @@ export default async function PublicReportPage({
             </Link>
             <Link
               href="/embed"
-              className="inline-block rounded-md border border-[#CBD5E1] bg-white px-4 py-2.5 font-mono text-xs font-medium text-[#0F172A] transition-colors hover:border-[#0F172A] hover:bg-[#F8FAFC]"
+              className="inline-block rounded-md border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-medium text-[#0F172A] transition-colors hover:border-[#0F172A] hover:bg-[#F8FAFC]"
             >
               Open Embeddable Calculator →
             </Link>

@@ -84,14 +84,14 @@ export function LeverBreakdownChart({
             Sequential savings order—no two levers claim the same dollar.
           </p>
         </div>
-        <span className="font-mono text-sm font-semibold tabular-nums text-[#065F46]">
+        <span className="text-sm font-semibold tabular-nums text-[#065F46]">
           −{formatUsd(totalMonthlySavings)}/mo
         </span>
       </div>
 
       <div className="mt-4 space-y-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
-        <div className="flex items-center justify-between font-mono text-xs">
-          <span className="text-[#475569]">Current Baseline (100%)</span>
+        <div className="flex items-center justify-between text-xs">
+          <span className="font-medium text-[#475569]">Current Baseline (100%)</span>
           <span className="font-semibold tabular-nums text-[#0F172A]">
             {formatUsd(currentMonthlySpend)}/mo
           </span>
@@ -117,7 +117,7 @@ export function LeverBreakdownChart({
             );
           })}
         </div>
-        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 pt-0.5 font-mono text-[11px] text-[#475569]">
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 pt-0.5 text-xs text-[#475569]">
           <span className="inline-flex items-center gap-1.5">
             <span className="inline-block h-2.5 w-2.5 rounded-xs border border-[#CBD5E1] bg-[#E2E8F0]" />
             Remaining ({remainingPct.toFixed(0)}%)
@@ -156,7 +156,7 @@ export function LeverBreakdownChart({
                     — {row.note}
                   </span>
                 </div>
-                <div className="shrink-0 font-mono tabular-nums text-[#0F172A]">
+                <div className="shrink-0 text-xs tabular-nums text-[#0F172A]">
                   <span className="font-semibold">{formatUsd(val)}</span>
                   <span className="ml-1.5 text-[#475569]">
                     ({pctOfSavings.toFixed(0)}%)

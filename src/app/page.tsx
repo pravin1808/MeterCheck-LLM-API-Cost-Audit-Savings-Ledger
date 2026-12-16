@@ -22,10 +22,10 @@ export default function HomePage() {
               <rect x="8.5" y="7" width="3" height="9" fill="#10B981" />
               <rect x="13" y="4" width="3" height="12" fill="#FFFFFF" />
             </svg>
-            <span className="font-mono text-sm font-semibold tracking-tight text-[#0F172A]">
+            <span className="text-[15px] font-semibold tracking-tight text-[#0F172A]">
               MeterCheck
             </span>
-            <span className="hidden text-xs text-[#475569] sm:inline">
+            <span className="hidden text-xs font-medium text-[#475569] sm:inline">
               by Meterline
             </span>
           </div>
@@ -43,7 +43,7 @@ export default function HomePage() {
             <a href="#faq" className="hover:text-[#0F172A]">
               FAQ
             </a>
-            <span className="hidden rounded-full border border-[#065F46]/30 bg-[#ECFDF5] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#065F46] md:inline">
+            <span className="hidden rounded-full border border-[#065F46]/25 bg-[#ECFDF5] px-2.5 py-0.5 text-[11px] font-medium text-[#065F46] md:inline">
               6 Providers · Dec 2026
             </span>
           </nav>
@@ -54,16 +54,16 @@ export default function HomePage() {
         {/* Tight Editorial Hero Strip */}
         <section className="flex flex-col justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:flex-row sm:items-center sm:p-6">
           <div className="max-w-2xl">
-            <h1 className="text-xl font-semibold tracking-tight text-[#0F172A] sm:text-2xl">
+            <h1 className="text-xl font-semibold tracking-tight text-[#0F172A] sm:text-[26px] sm:leading-tight">
               Cut your LLM API bill without hurting quality.
             </h1>
-            <p className="mt-1.5 text-sm text-[#475569]">
+            <p className="mt-2 text-sm leading-relaxed text-[#475569]">
               Audit your AI spend across six providers in 60 seconds—model
               tiers, caching, batching, and routing with zero double-counting.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2 font-mono text-[11px] text-[#334155] sm:shrink-0 sm:flex-col sm:items-end">
+          <div className="flex flex-wrap gap-2 text-xs font-medium text-[#334155] sm:shrink-0 sm:flex-col sm:items-end">
             <span className="inline-flex items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1">
               <ShieldCheck
                 className="h-3.5 w-3.5 text-[#065F46]"
@@ -104,7 +104,7 @@ export default function HomePage() {
       </main>
 
       <footer className="border-t border-[#E2E8F0] bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 font-mono text-xs text-[#475569] sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-[#475569] sm:px-6">
           <span>
             MeterCheck · Built for Meterline (fictional assignment company)
           </span>

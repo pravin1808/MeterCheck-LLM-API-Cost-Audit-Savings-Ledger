@@ -63,7 +63,7 @@ npm run build
    - *Why:* Engineers auditing API bills do not trust black-box AI arithmetic. Keeping pricing and recommendations deterministic ensures repeatable outputs, traceable URLs (`PRICING_SOURCES.md`), and full functionality even when AI keys are turned off or capped.
 
 3. **Flat "Engineering Ledger" light-first UI with pure SVG charts instead of template/charting libraries**
-   - *Choice:* Off-white `#FAFAF9` paper canvas, `1px` hairline borders, `IBM Plex Mono` tabular numerals, and inline SVG bars rather than dark-mode gradients or heavy chart packages.
+   - *Choice:* Clean `#F8FAFC` canvas, `1px` hairline borders, **Geist** sans typography with `tabular-nums` (reserving **Geist Mono** strictly for code blocks, hashes, and counters), and inline SVG bars rather than dark-mode gradients or heavy chart packages.
    - *Why:* Financial and infrastructure buyers respond to dense, scannable ledgers they can verify and screenshot—and avoiding heavyweight chart bundles keeps Mobile Lighthouse performance fast.
 
 4. **Pre-call worst-case budget reservation (`<= $4.50/day`) instead of post-call spend checks**

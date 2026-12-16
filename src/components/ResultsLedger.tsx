@@ -34,52 +34,52 @@ export function ResultsLedger({ report, onJumpToSave }: ResultsLedgerProps) {
           <div className="flex items-center gap-2.5">
             <h2
               id="results-heading"
-              className="font-mono text-xs font-semibold uppercase tracking-wider"
+              className="text-xs font-semibold uppercase tracking-wider"
             >
               Cost Audit Ledger
             </h2>
-            <span className="rounded border border-white/20 px-2 py-0.5 font-mono text-[11px] text-white/80">
+            <span className="rounded-full border border-white/20 px-2.5 py-0.5 text-[11px] font-medium text-white/85">
               {lines.length} {lines.length === 1 ? "line" : "lines"}
             </span>
           </div>
-          <span className="rounded bg-[#065F46] px-2 py-0.5 font-mono text-xs font-medium text-emerald-100">
+          <span className="rounded-full bg-[#065F46] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-emerald-100">
             −{pctReduction.toFixed(1)}% monthly spend
           </span>
         </div>
 
         <div className="grid divide-y divide-[#E2E8F0] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <div className="p-4 sm:p-5">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#475569]">
+            <p className="text-xs font-medium text-[#475569]">
               Current Monthly
             </p>
-            <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[#BE123C]">
+            <p className="mt-1.5 text-2xl font-bold tracking-tight tabular-nums text-[#BE123C] sm:text-[26px]">
               {formatUsd(totals.currentMonthlySpend)}
             </p>
-            <p className="mt-1 text-[11px] text-[#475569]">
+            <p className="mt-1 text-xs text-[#475569]">
               On-demand list rates
             </p>
           </div>
 
           <div className="p-4 sm:p-5">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#475569]">
+            <p className="text-xs font-medium text-[#475569]">
               Optimized Monthly
             </p>
-            <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[#0F172A]">
+            <p className="mt-1.5 text-2xl font-bold tracking-tight tabular-nums text-[#0F172A] sm:text-[26px]">
               {formatUsd(totals.optimizedMonthlySpend)}
             </p>
-            <p className="mt-1 font-mono text-[11px] tabular-nums text-[#475569]">
+            <p className="mt-1 text-xs tabular-nums text-[#475569]">
               Self-serve: {formatUsd(totals.optimizedSelfServeSpend)}
             </p>
           </div>
 
           <div className="bg-[#ECFDF5] p-4 sm:p-5">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-[#065F46]">
+            <p className="text-xs font-medium text-[#065F46]">
               Annual Savings
             </p>
-            <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[#065F46]">
+            <p className="mt-1.5 text-2xl font-bold tracking-tight tabular-nums text-[#065F46] sm:text-[26px]">
               {formatUsd(totals.annualSavings)}
             </p>
-            <p className="mt-1 font-mono text-[11px] font-medium tabular-nums text-[#065F46]">
+            <p className="mt-1 text-xs font-semibold tabular-nums text-[#065F46]">
               {formatUsd(totals.monthlySavings)}/month saved
             </p>
           </div>
@@ -91,7 +91,7 @@ export function ResultsLedger({ report, onJumpToSave }: ResultsLedgerProps) {
         <div className="rounded-lg border border-[#065F46]/40 bg-[#ECFDF5] p-4 sm:p-5">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#065F46]">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#065F46]">
                 High-Savings Stack (&gt; $1,000/mo)
               </p>
               <h3 className="mt-0.5 text-sm font-semibold text-[#0F172A]">
@@ -100,7 +100,7 @@ export function ResultsLedger({ report, onJumpToSave }: ResultsLedgerProps) {
               </h3>
               <p className="mt-1 text-xs text-[#334155]">
                 Adds{" "}
-                <span className="font-mono font-semibold tabular-nums">
+                <span className="font-semibold tabular-nums">
                   {formatUsd(totals.levers.meterline)}/mo
                 </span>{" "}
                 in flat 20% committed discounts beyond self-serve optimizations.
@@ -122,7 +122,7 @@ export function ResultsLedger({ report, onJumpToSave }: ResultsLedgerProps) {
 
       {tierClassification === "already_efficient" && (
         <div className="rounded-lg border border-[#CBD5E1] bg-white p-4 sm:p-5">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#475569]">
             Honest Assessment (&lt; $50/mo savings)
           </p>
           <h3 className="mt-0.5 text-sm font-semibold text-[#0F172A]">
@@ -147,10 +147,10 @@ export function ResultsLedger({ report, onJumpToSave }: ResultsLedgerProps) {
       {/* Per-Line Detailed Breakdown */}
       <div className="space-y-3">
         <div className="flex items-baseline justify-between gap-2 px-1">
-          <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#475569]">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
             Per-Line Breakdown &amp; Top 3 Options
           </h3>
-          <span className="font-mono text-[11px] text-[#475569]">
+          <span className="text-xs text-[#475569]">
             Sorted by effective monthly cost
           </span>
         </div>
@@ -163,23 +163,23 @@ export function ResultsLedger({ report, onJumpToSave }: ResultsLedgerProps) {
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2E8F0] pb-3.5">
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#475569]">
+                  <span className="rounded border border-[#E2E8F0] bg-[#F8FAFC] px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-[#475569]">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h4 className="text-sm font-semibold text-[#0F172A]">
                     {line.label}
                   </h4>
-                  <span className="rounded bg-[#F1F5F9] px-2 py-0.5 font-mono text-[11px] text-[#475569]">
+                  <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[11px] font-medium text-[#475569]">
                     {TASK_TYPE_LABELS[line.taskType]}
                   </span>
                 </div>
 
-                <p className="font-mono text-xs text-[#0F172A]">
+                <p className="text-xs tabular-nums text-[#0F172A]">
                   <span>
                     {line.currentModel.name} ({formatUsd(line.currentMonthlyCost)}
                     /mo)
                   </span>
-                  <span className="mx-1.5 text-[#64748B]" aria-hidden="true">
+                  <span className="mx-1.5 text-[#475569]" aria-hidden="true">
                     →
                   </span>
                   <span className="font-semibold text-[#065F46]">
@@ -191,23 +191,23 @@ export function ResultsLedger({ report, onJumpToSave }: ResultsLedgerProps) {
                 <p className="text-xs text-[#475569]">{line.reason}</p>
 
                 {line.qualityNote && (
-                  <p className="font-mono text-xs text-[#B45309]">
+                  <p className="text-xs font-medium text-[#B45309]">
                     Note: {line.qualityNote}
                   </p>
                 )}
               </div>
 
               <div className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-left sm:text-right">
-                <p className="font-mono text-[10px] uppercase text-[#475569]">
+                <p className="text-[11px] font-medium text-[#475569]">
                   Line Savings
                 </p>
-                <p className="font-mono text-base font-semibold tabular-nums text-[#065F46]">
+                <p className="text-base font-bold tracking-tight tabular-nums text-[#065F46]">
                   {formatUsd(line.totalMonthlySavings)}/mo
                 </p>
               </div>
             </div>
 
-            <div className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1 border-b border-[#E2E8F0] pb-2.5 font-mono text-[11px] text-[#475569] sm:flex sm:flex-wrap">
+            <div className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1 border-b border-[#E2E8F0] pb-2.5 text-xs tabular-nums text-[#475569] sm:flex sm:flex-wrap">
               <span>
                 Downgrade:{" "}
                 <strong className="text-[#0F172A]">
@@ -252,7 +252,7 @@ export function ResultsLedger({ report, onJumpToSave }: ResultsLedgerProps) {
 
             {/* Mobile stacked cards for Top 3 models (prevents horizontal scroll at 375px) */}
             <div className="mt-3 space-y-2 sm:hidden">
-              <p className="font-mono text-[11px] font-medium text-[#475569]">
+              <p className="text-xs font-medium text-[#475569]">
                 Top 3 Qualifying Models
               </p>
               {line.topAlternatives.map((alt, altIndex) => (
@@ -270,12 +270,12 @@ export function ResultsLedger({ report, onJumpToSave }: ResultsLedgerProps) {
                       </span>
                     </span>
                     {altIndex === 0 && (
-                      <span className="rounded border border-[#065F46]/30 bg-[#ECFDF5] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#065F46]">
+                      <span className="rounded-full border border-[#065F46]/30 bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#065F46]">
                         Best
                       </span>
                     )}
                   </div>
-                  <div className="mt-1.5 flex items-center justify-between font-mono text-[11px] tabular-nums">
+                  <div className="mt-1.5 flex items-center justify-between text-xs tabular-nums">
                     <span className="uppercase text-[#475569]">
                       {alt.qualityTier}
                     </span>
@@ -295,7 +295,7 @@ export function ResultsLedger({ report, onJumpToSave }: ResultsLedgerProps) {
             <div className="mt-3 hidden overflow-x-auto sm:block">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0] font-mono text-[11px] text-[#475569]">
+                  <tr className="border-b border-[#E2E8F0] text-xs text-[#475569]">
                     <th className="py-2 pr-3 font-medium">Top 3 Models</th>
                     <th className="py-2 pr-3 font-medium">Tier</th>
                     <th className="py-2 pr-3 text-right font-medium">List</th>
@@ -318,22 +318,22 @@ export function ResultsLedger({ report, onJumpToSave }: ResultsLedgerProps) {
                             ({alt.providerLabel})
                           </span>
                           {altIndex === 0 && (
-                            <span className="rounded border border-[#065F46]/30 bg-[#ECFDF5] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#065F46]">
+                            <span className="rounded-full border border-[#065F46]/30 bg-[#ECFDF5] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#065F46]">
                               Best
                             </span>
                           )}
                         </div>
                       </td>
-                      <td className="py-2 pr-3 font-mono uppercase text-[#475569]">
+                      <td className="py-2 pr-3 text-xs font-medium capitalize text-[#475569]">
                         {alt.qualityTier}
                       </td>
-                      <td className="py-2 pr-3 text-right font-mono tabular-nums text-[#475569]">
+                      <td className="py-2 pr-3 text-right tabular-nums text-[#475569]">
                         {formatUsd(alt.monthlyStandardCost)}
                       </td>
-                      <td className="py-2 pr-3 text-right font-mono font-semibold tabular-nums text-[#0F172A]">
+                      <td className="py-2 pr-3 text-right font-semibold tabular-nums text-[#0F172A]">
                         {formatUsd(alt.monthlyEffectiveCost)}
                       </td>
-                      <td className="py-2 text-[11px] text-[#475569]">
+                      <td className="py-2 text-xs text-[#475569]">
                         {alt.tradeOff}
                       </td>
                     </tr>
@@ -347,7 +347,7 @@ export function ResultsLedger({ report, onJumpToSave }: ResultsLedgerProps) {
 
       {/* Transparent Methodology Footnote */}
       <details className="rounded-lg border border-[#E2E8F0] bg-white p-4">
-        <summary className="cursor-pointer font-mono text-xs font-semibold uppercase tracking-wider text-[#0F172A]">
+        <summary className="cursor-pointer text-xs font-semibold text-[#0F172A]">
           How the 5-Lever Cascade Works (No Double-Counting)
         </summary>
         <ul className="mt-3 space-y-1.5 text-xs text-[#475569]">
@@ -355,7 +355,7 @@ export function ResultsLedger({ report, onJumpToSave }: ResultsLedgerProps) {
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <p className="mt-2.5 font-mono text-xs text-[#475569]">
+        <p className="mt-2.5 text-xs font-medium text-[#475569]">
           {report.meterlineDiscountAssumption}
         </p>
       </details>

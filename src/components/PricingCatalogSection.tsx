@@ -61,7 +61,7 @@ export function PricingCatalogSection() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setActiveProvider(tab.id)}
-                className={`cursor-pointer rounded px-2.5 py-1 font-mono text-xs transition-colors ${
+                className={`cursor-pointer rounded px-2.5 py-1 text-xs transition-colors ${
                   selected
                     ? "bg-white font-semibold text-[#0F172A] shadow-xs"
                     : "text-[#475569] hover:text-[#0F172A]"
@@ -77,7 +77,7 @@ export function PricingCatalogSection() {
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] font-mono text-[#475569]">
+            <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-xs text-[#475569]">
               <th className="px-5 py-2.5 font-medium">Provider</th>
               <th className="px-3 py-2.5 font-medium">Model</th>
               <th className="px-3 py-2.5 font-medium">Tier</th>
@@ -99,26 +99,26 @@ export function PricingCatalogSection() {
                 <td className="px-3 py-2.5 font-medium text-[#0F172A]">
                   {model.name}
                 </td>
-                <td className="px-3 py-2.5 font-mono uppercase text-[#475569]">
+                <td className="px-3 py-2.5 text-xs font-medium capitalize text-[#475569]">
                   {model.sizeTier}
                 </td>
-                <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[#0F172A]">
+                <td className="px-3 py-2.5 text-right font-medium tabular-nums text-[#0F172A]">
                   ${model.inputPer1M.toFixed(2)}
                 </td>
-                <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[#0F172A]">
+                <td className="px-3 py-2.5 text-right font-medium tabular-nums text-[#0F172A]">
                   ${model.outputPer1M.toFixed(2)}
                 </td>
-                <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[#475569]">
+                <td className="px-3 py-2.5 text-right tabular-nums text-[#475569]">
                   {model.cachedReadPer1M !== null
                     ? `$${model.cachedReadPer1M.toFixed(3).replace(/0$/, "")}`
                     : "—"}
                 </td>
-                <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[#475569]">
+                <td className="px-3 py-2.5 text-right tabular-nums text-[#475569]">
                   {model.batchDiscount > 0
                     ? `${Math.round(model.batchDiscount * 100)}%`
                     : "—"}
                 </td>
-                <td className="px-5 py-2.5 text-right font-mono">
+                <td className="px-5 py-2.5 text-right font-medium">
                   <a
                     href={model.sourceUrl}
                     target="_blank"

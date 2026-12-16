@@ -25,7 +25,7 @@ export default function HomePage() {
             <span className="font-mono text-sm font-semibold tracking-tight text-[#0F172A]">
               MeterCheck
             </span>
-            <span className="hidden text-xs text-[#64748B] sm:inline">
+            <span className="hidden text-xs text-[#475569] sm:inline">
               by Meterline
             </span>
           </div>

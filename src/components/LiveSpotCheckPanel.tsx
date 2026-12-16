@@ -140,7 +140,7 @@ export function LiveSpotCheckPanel() {
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="Paste one real prompt (no secrets or PII) to compare mid-tier vs lower-cost output quality..."
-            className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0F172A] focus:bg-white focus:outline-none"
+            className="mt-1 w-full rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2 text-xs text-[#0F172A] placeholder:text-[#475569] focus:border-[#0F172A] focus:bg-white focus:outline-none"
           />
         </div>
 

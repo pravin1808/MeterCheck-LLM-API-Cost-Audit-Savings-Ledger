@@ -126,9 +126,9 @@ export default async function PublicReportPage({
       <main className="mx-auto max-w-5xl space-y-5 px-4 py-6 sm:px-6 sm:py-8 print:px-0 print:py-4">
         <div className="flex flex-col justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-white px-5 py-4 text-xs shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:flex-row sm:items-center print:shadow-none">
           <div className="space-y-1">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#065F46]">
+            <h1 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#065F46]">
               Sanitized Public Snapshot · Zero PII Exposed
-            </p>
+            </h1>
             <p className="text-[#475569]">
               Contact email, company name, role, and spend band are stripped.
               Only workload structure, token math, and savings appear here.

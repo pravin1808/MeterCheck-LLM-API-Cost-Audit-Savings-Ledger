@@ -138,11 +138,7 @@ export function LeverBreakdownChart({
         </div>
       </div>
 
-      <div
-        className="mt-4 space-y-3"
-        role="img"
-        aria-label="Horizontal bar chart of monthly savings across five optimization levers"
-      >
+      <div className="mt-4 space-y-3">
         {LEVER_ROWS.map((row) => {
           const val = levers[row.key];
           const pctOfSavings =

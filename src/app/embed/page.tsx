@@ -23,6 +23,9 @@ export default async function EmbedPage({
 
   return (
     <main className="min-h-screen bg-transparent p-2 sm:p-3">
+      <h1 className="sr-only">
+        MeterCheck Embeddable LLM Cost Audit Calculator
+      </h1>
       <EmbedCalculator
         initialModelId={params.model}
         initialRequests={parsedRequests}

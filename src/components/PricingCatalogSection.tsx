@@ -50,7 +50,7 @@ export function PricingCatalogSection() {
 
         <div
           className="flex flex-wrap gap-1 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-1"
-          role="tablist"
+          role="group"
           aria-label="Filter models by provider"
         >
           {PROVIDER_TABS.map((tab) => {
@@ -59,8 +59,7 @@ export function PricingCatalogSection() {
               <button
                 key={tab.id}
                 type="button"
-                role="tab"
-                aria-selected={selected}
+                aria-pressed={selected}
                 onClick={() => setActiveProvider(tab.id)}
                 className={`cursor-pointer rounded px-2.5 py-1 font-mono text-xs transition-colors ${
                   selected
@@ -123,7 +122,7 @@ export function PricingCatalogSection() {
                   <a
                     href={model.sourceUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[#065F46] underline underline-offset-2 hover:text-[#0F172A]"
                   >
                     Docs

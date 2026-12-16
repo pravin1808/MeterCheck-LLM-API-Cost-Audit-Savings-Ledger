@@ -570,13 +570,12 @@ export function MeterCheckWorkspace() {
         {/* Segmented Mode Switcher */}
         <div
           className="grid grid-cols-3 border-b border-[#E2E8F0] bg-[#F8FAFC] p-1"
-          role="tablist"
+          role="group"
           aria-label="Workload input method"
         >
           <button
             type="button"
-            role="tab"
-            aria-selected={activeTab === "plain_english"}
+            aria-pressed={activeTab === "plain_english"}
             onClick={() => setActiveTab("plain_english")}
             className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-medium transition-colors ${
               activeTab === "plain_english"
@@ -590,8 +589,7 @@ export function MeterCheckWorkspace() {
 
           <button
             type="button"
-            role="tab"
-            aria-selected={activeTab === "manual"}
+            aria-pressed={activeTab === "manual"}
             onClick={() => setActiveTab("manual")}
             className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-medium transition-colors ${
               activeTab === "manual"
@@ -605,8 +603,7 @@ export function MeterCheckWorkspace() {
 
           <button
             type="button"
-            role="tab"
-            aria-selected={activeTab === "import_csv"}
+            aria-pressed={activeTab === "import_csv"}
             onClick={() => setActiveTab("import_csv")}
             className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-medium transition-colors ${
               activeTab === "import_csv"
@@ -664,7 +661,7 @@ export function MeterCheckWorkspace() {
                     })
                   }
                   placeholder='Example: "We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets."'
-                  className="mt-1.5 w-full rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2.5 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#0F172A] focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-2.5 text-sm text-[#0F172A] placeholder:text-[#475569] focus:border-[#0F172A] focus:bg-white focus:outline-none"
                 />
               </div>
 

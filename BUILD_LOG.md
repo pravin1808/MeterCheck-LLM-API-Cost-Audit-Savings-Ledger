@@ -34,3 +34,21 @@
 **Learned:** Separating mobile Top-3 model cards from the desktop comparison table removes cramped horizontal scrolling on narrow viewports while keeping desktop comparison dense.
 **Stuck on:** Scheduling and completing all 3 real user interviews with LLM-paying engineers/founders.
 **Tomorrow:** Implement Bonus #3 (Price-Change Alerts + cron endpoint) and Bonus #4 (Embeddable `<script>` widget + `/embed`), polish `/r/[id]`, write `UNIT_ECONOMICS.md` + `ARCHITECTURE.md`, and complete customer interviews.
+
+## Day 4 — 2026-12-15
+**Hours worked:** 0
+**Shipped today:** None (took the day off; no commits landed on 2026-12-15).
+**Learned:** Taking an unscheduled day off compresses the remaining catch-up window before the Dec 17 deadline and leaves zero buffer on the 5-distinct-commit-days requirement.
+**Stuck on:** Balancing schedule availability and lining up 3 real user conversations.
+**Tomorrow:** Execute Day 4's technical and documentation backlog cleanly (`/r/[id]` polish, Price-Change Alerts + cron, Embeddable `<script>` widget + `/embed`, `UNIT_ECONOMICS.md`, `ARCHITECTURE.md`).
+
+## Day 5 — 2026-12-16
+**Hours worked:** 2.0
+**Shipped today:**
+- Polished `/r/[id]` public snapshot framing (`PublicReportActions` copy/print controls, zero-PII header badge, print-ready CSS rules in `globals.css`) and surfaced `EmbedSnippetBox` cleanly on both `/` and `/r/[id]`.
+- Implemented Bonus #3: Price-Change Alerts (`src/lib/alerts/diff.ts`, `src/lib/alerts/recheck.ts`, `GET/POST /api/alerts/recheck`, daily Vercel cron at `08:00 UTC` in `vercel.json`, `sendPriceAlertEmail` in `src/lib/email/resend.ts`, recheck tracking columns in `schema.ts`, and 5 new tests bringing the suite to 32 passing tests).
+- Implemented Bonus #4: Embeddable `<script>` widget (`public/widget.js` with cross-origin `postMessage` auto-resize, `/embed` compact zero-LLM calculator, and framing/CORS headers in `next.config.ts`).
+- Wrote `ARCHITECTURE.md` (Mermaid diagram, end-to-end data flow, stack rationale, `< $5/day` LLM cost/latency bounds, and 10k reports/day scaling plan) and `UNIT_ECONOMICS.md` (LTV, channel CAC, funnel break-even math, and `$1M ARR` 18-month path).
+**Learned:** Separating pure savings-diff math (`detectSavingsShift`) from Postgres and Resend side effects makes threshold suppression and retired-model safety deterministic to unit test without heavy DB mocks.
+**Stuck on:** Conducting and recording the 3 real user conversations for `CUSTOMER_CONVERSATIONS.md` outside the IDE (must remain 100% genuine, never synthetic).
+**Tomorrow:** Record real user interviews and ship 1 feedback-driven tweak (`CUSTOMER_CONVERSATIONS.md`), run mobile Lighthouse verification, write `LAUNCH_POST.md` + `RETRO.md`, rotate any exposed credentials, and update `README.md` with final screenshots and demo video.

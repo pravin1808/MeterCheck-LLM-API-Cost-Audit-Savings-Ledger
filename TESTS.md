@@ -12,7 +12,7 @@ For full verification (ESLint + TypeScript type-check + Vitest):
 npm run lint && npm run typecheck && npm test
 ```
 
-## Test Coverage Breakdown (27 tests across 8 files)
+## Test Coverage Breakdown (32 tests across 10 files)
 
 ### 1. Deterministic Cost Engine (`src/lib/cost-engine/engine.test.ts` — 8 tests)
 1. **Six-provider catalog completeness:** Verifies OpenAI, Anthropic, Google (Gemini), Mistral, DeepSeek, and Fireworks AI (hosted open-weight) each expose flagship, mid-tier, and smallest models.
@@ -56,3 +56,12 @@ npm run lint && npm run typecheck && npm test
 1. **Prompt length cap:** Rejects prompts exceeding `400` characters with HTTP `400`.
 2. **Missing AI key handling:** Returns HTTP `503` cleanly when `GEMINI_API_KEY` is disabled.
 3. **Per-IP hourly rate limit:** Enforces the `3/hour` per-IP limit (`429`) without blocking separate IPs.
+
+### 9. Price-Change Alert Diff & Batch Recheck (`src/lib/alerts/recheck.test.ts` — 3 tests)
+1. **Rounding-noise suppression:** Confirms `detectSavingsShift` suppresses alerts when optimized spend shifts by less than `$1.00/mo` and recommended models are unchanged.
+2. **Shift & model-swap detection:** Verifies accurate `optimizedDeltaUsd`, `savingsDeltaUsd`, and changed-line summary detection when provider rates drop or recommended models change.
+3. **Selective subscriber alerting & corrupt-row isolation:** Confirms `runPriceAlertRecheck` emails only subscribers whose savings shifted above threshold and safely skips rows with retired/unknown model IDs.
+
+### 10. Price-Change Alerts Cron API (`src/app/api/alerts/recheck/route.test.ts` — 2 tests)
+1. **Cron bearer authentication:** Rejects unauthorized `GET /api/alerts/recheck` calls with HTTP `401` when `CRON_SECRET` is configured.
+2. **Unconfigured database handling:** Returns HTTP `503` cleanly when `DATABASE_URL` is absent.

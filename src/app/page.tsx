@@ -1,4 +1,5 @@
 import { Calculator, Lock, ShieldCheck } from "lucide-react";
+import { EmbedSnippetBox } from "@/components/EmbedSnippetBox";
 import { FaqSection } from "@/components/FaqSection";
 import { MeterCheckWorkspace } from "@/components/MeterCheckWorkspace";
 import { PricingCatalogSection } from "@/components/PricingCatalogSection";
@@ -97,6 +98,9 @@ export default function HomePage() {
 
         {/* 5-Question FAQ */}
         <FaqSection />
+
+        {/* Blog / Documentation Embed Widget */}
+        <EmbedSnippetBox />
       </main>
 
       <footer className="border-t border-[#E2E8F0] bg-white">

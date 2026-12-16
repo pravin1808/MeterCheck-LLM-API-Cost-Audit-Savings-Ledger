@@ -19,6 +19,13 @@ export interface PublicReport {
   report: CostReport;
 }
 
+export interface AlertSubscriptionRow {
+  id: string;
+  email: string;
+  workload_json: WorkloadLineInput[];
+  report_json: CostReport;
+}
+
 export interface SaveReportParams {
   email: string;
   companyName?: string;
@@ -132,4 +139,60 @@ export async function getPublicReportById(
   if (!row) return null;
 
   return toPublicReport(row);
+}
+
+export async function listPriceAlertReports(
+  limit = 200,
+): Promise<AlertSubscriptionRow[] | null> {
+  const sql = getSql();
+  if (!sql) return null;
+
+  await ensureSchema(sql);
+  const safeLimit = Math.min(Math.max(1, Math.trunc(limit)), 1000);
+  const rows = (await sql`
+    SELECT id, email, workload_json, report_json
+    FROM reports
+    WHERE wants_price_alerts = TRUE
+    ORDER BY COALESCE(last_checked_at, created_at) ASC
+    LIMIT ${safeLimit}
+  `) as AlertSubscriptionRow[];
+
+  return rows;
+}
+
+export async function updateRecheckedReport(params: {
+  id: string;
+  nextReport: CostReport;
+  alertSent: boolean;
+}): Promise<void> {
+  const sql = getSql();
+  if (!sql) return;
+
+  await ensureSchema(sql);
+  if (params.alertSent) {
+    await sql`
+      UPDATE reports
+      SET
+        report_json = ${JSON.stringify(params.nextReport)}::jsonb,
+        current_monthly_usd = ${params.nextReport.totals.currentMonthlySpend},
+        optimized_monthly_usd = ${params.nextReport.totals.optimizedMonthlySpend},
+        monthly_savings_usd = ${params.nextReport.totals.monthlySavings},
+        annual_savings_usd = ${params.nextReport.totals.annualSavings},
+        last_checked_at = NOW(),
+        last_alerted_at = NOW()
+      WHERE id = ${params.id}
+    `;
+  } else {
+    await sql`
+      UPDATE reports
+      SET
+        report_json = ${JSON.stringify(params.nextReport)}::jsonb,
+        current_monthly_usd = ${params.nextReport.totals.currentMonthlySpend},
+        optimized_monthly_usd = ${params.nextReport.totals.optimizedMonthlySpend},
+        monthly_savings_usd = ${params.nextReport.totals.monthlySavings},
+        annual_savings_usd = ${params.nextReport.totals.annualSavings},
+        last_checked_at = NOW()
+      WHERE id = ${params.id}
+    `;
+  }
 }

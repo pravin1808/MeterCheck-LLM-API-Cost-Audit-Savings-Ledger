@@ -25,6 +25,12 @@ export async function ensureSchema(sql: SqlClient): Promise<void> {
       `;
 
       await sql`
+        ALTER TABLE reports
+        ADD COLUMN IF NOT EXISTS last_checked_at TIMESTAMPTZ,
+        ADD COLUMN IF NOT EXISTS last_alerted_at TIMESTAMPTZ
+      `;
+
+      await sql`
         CREATE TABLE IF NOT EXISTS llm_daily_usage (
           date_key TEXT PRIMARY KEY,
           spent_usd NUMERIC(10, 6) NOT NULL DEFAULT 0,

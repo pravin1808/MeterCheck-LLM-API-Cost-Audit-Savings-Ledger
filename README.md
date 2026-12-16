@@ -3,7 +3,7 @@
 **MeterCheck** is a zero-login web calculator built for **Meterline** (fictional assignment company) that helps startup founders and engineering leads audit their monthly LLM API spend in under a minute. Visitors describe their AI workloads in plain English or fill out a multi-line form, and receive a verifiable, non-double-counted savings breakdown across model tiers, prompt caching, 24-hour batching, complexity routing, and Meterline's committed-use capacity.
 
 - **Repository:** https://github.com/pravin1808/MeterCheck-LLM-API-Cost-Audit-Savings-Ledger
-- **Live Deployed URL:** *Pending Module C backend wiring & Vercel deployment (`meterchec.me`)*
+- **Live Deployed URL:** https://metercheck-eta.vercel.app/ (verified sending domain: `meterchec.me`)
 
 ---
 
@@ -42,7 +42,8 @@ npm run build
 | `DATABASE_URL` | Module C | Neon / Postgres connection string for saved reports, leads, and global rate/spend caps |
 | `RESEND_API_KEY` | Module C | Resend API key for transactional report emails |
 | `EMAIL_FROM` | Module C | Verified sender address (e.g. `reports@meterchec.me`) |
-| `NEXT_PUBLIC_APP_URL` | Module C | Canonical deployment URL used in report links and Open Graph tags |
+| `NEXT_PUBLIC_APP_URL` | Required (Prod) | Canonical deployment URL used in report links and Open Graph tags |
+| `CRON_SECRET` | Optional | Bearer secret authenticating scheduled `GET`/`POST /api/alerts/recheck` cron calls |
 
 ### 4. Deploy (Vercel)
 1. Import the GitHub repository into **Vercel**.
@@ -76,8 +77,14 @@ npm run build
 ---
 
 ## Key Documentation
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — System Mermaid diagram, data flow, cost/latency caps, and 10k/day scaling plan
 - [PRICING_SOURCES.md](./PRICING_SOURCES.md) — Official pricing URLs and rates verified `2026-12-12`
 - [MODEL_TIERS.md](./MODEL_TIERS.md) — Quality tiers per task type with benchmark citations
 - [PROMPTS.md](./PROMPTS.md) — Plain-English intake system prompt, Zod schema, and failure handling
-- [TESTS.md](./TESTS.md) — Automated Vitest suite breakdown (`17` tests)
+- [TESTS.md](./TESTS.md) — Automated Vitest suite breakdown (`32` tests across `10` files)
 - [BUILD_LOG.md](./BUILD_LOG.md) — Daily progress log matching `git log`
+- [GTM.md](./GTM.md) — Target user persona, zero-budget 100-user launch plan, and Meterline distribution moat
+- [UNIT_ECONOMICS.md](./UNIT_ECONOMICS.md) — LTV, channel CAC, funnel break-even math, and `$1M ARR` path
+- [METRICS.md](./METRICS.md) — North Star metric, input drivers, instrumentation, and pivot triggers
+- [LANDING_COPY.md](./LANDING_COPY.md) — Hero headline, CTA copy, social proof, and 5-question FAQ
+- [LAUNCH_POST.md](./LAUNCH_POST.md) — Show HN / Product Hunt announcement post and 6-part X launch thread

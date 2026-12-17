@@ -9,7 +9,21 @@
 
 ## Screenshots & Demo Video
 
-*Screenshots (`3+`) and the walkthrough demo video link will be added here after deploying the full end-to-end build with Neon Postgres, Resend email delivery, and `/r/[id]` sharing.*
+- **Live Deployed App:** https://metercheck-eta.vercel.app/
+- **Verified Live Mobile Lighthouse (`2026-12-17`):** Performance **94** · Accessibility **100** · Best Practices **100** · SEO **100**
+- **Demo Walkthrough Video:** *Pending final 60–90s Loom / screen recording link prior to Google Form submission.*
+
+### 1. Desktop Audit Studio & Cost Ledger
+![Desktop Audit Studio and Cost Ledger](docs/screenshots/01-audit-studio-desktop.png)
+
+### 2. Spend Waterfall & Top-3 Model Comparison
+![Spend Waterfall and Top 3 Model Comparison](docs/screenshots/02-waterfall-and-top3.png)
+
+### 3. Embeddable Blogger Calculator Widget (`/embed` & `/widget.js`)
+![Embeddable MeterCheck Widget](docs/screenshots/03-embed-widget.png)
+
+### 4. Mobile Responsive View (`390px` Viewport)
+![Mobile Responsive Audit Studio](docs/screenshots/04-mobile-responsive.png)
 
 ---
 
@@ -39,9 +53,9 @@ npm run build
 | `GEMINI_API_KEY` | Optional (AI intake) | Google AI Studio key for plain-English workload extraction (`gemini-3.5-flash-lite`) |
 | `GROQ_API_KEY` | Optional (fallback) | Groq API fallback for plain-English intake (`openai/gpt-oss-20b`) |
 | `LLM_DAILY_SPEND_CAP_USD` | Optional (default `4.00`) | Daily USD ceiling for the intake endpoint; clamped in code to `<= 4.50` (`< $5/day`) |
-| `DATABASE_URL` | Module C | Neon / Postgres connection string for saved reports, leads, and global rate/spend caps |
-| `RESEND_API_KEY` | Module C | Resend API key for transactional report emails |
-| `EMAIL_FROM` | Module C | Verified sender address (e.g. `reports@meterchec.me`) |
+| `DATABASE_URL` | Required (DB) | Neon / Postgres connection string for saved reports, leads, and global rate/spend caps |
+| `RESEND_API_KEY` | Required (Email) | Resend API key for transactional report emails & price-change alerts |
+| `EMAIL_FROM` | Required (Email) | Verified sender address (e.g. `reports@meterchec.me`) |
 | `NEXT_PUBLIC_APP_URL` | Required (Prod) | Canonical deployment URL used in report links and Open Graph tags |
 | `CRON_SECRET` | Optional | Bearer secret authenticating scheduled `GET`/`POST /api/alerts/recheck` cron calls |
 
@@ -81,7 +95,8 @@ npm run build
 - [PRICING_SOURCES.md](./PRICING_SOURCES.md) — Official pricing URLs and rates verified `2026-12-12`
 - [MODEL_TIERS.md](./MODEL_TIERS.md) — Quality tiers per task type with benchmark citations
 - [PROMPTS.md](./PROMPTS.md) — Plain-English intake system prompt, Zod schema, and failure handling
-- [TESTS.md](./TESTS.md) — Automated Vitest suite breakdown (`32` tests across `10` files)
+- [TESTS.md](./TESTS.md) — Automated Vitest suite breakdown (`36` tests across `11` files)
+- [RETRO.md](./RETRO.md) — Engineering retrospective covering hard bugs, reversed decisions, AI tool usage, and self-ratings
 - [BUILD_LOG.md](./BUILD_LOG.md) — Daily progress log matching `git log`
 - [GTM.md](./GTM.md) — Target user persona, zero-budget 100-user launch plan, and Meterline distribution moat
 - [UNIT_ECONOMICS.md](./UNIT_ECONOMICS.md) — LTV, channel CAC, funnel break-even math, and `$1M ARR` path

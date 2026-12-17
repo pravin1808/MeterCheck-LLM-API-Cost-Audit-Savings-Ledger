@@ -55,3 +55,14 @@
 **Learned:** Separating pure savings-diff math (`detectSavingsShift`) from Postgres and Resend side effects keeps threshold suppression and retired-model safety deterministic to test, and adding `src/app/icon.svg` eliminates Chromium's default `/favicon.ico` 404 that quietly docks 4 points from Best Practices.
 **Stuck on:** Conducting and recording the 3 real user conversations for `CUSTOMER_CONVERSATIONS.md` outside the IDE (must remain 100% genuine, never synthetic).
 **Tomorrow:** Record real user interviews and ship 1 feedback-driven tweak (`CUSTOMER_CONVERSATIONS.md`), capture 3+ live screenshots and demo video, write `RETRO.md`, rotate any previously pasted local credentials, verify live Mobile Lighthouse on updated prod, and finalize `README.md` before submission.
+
+## Day 6 — 2026-12-17
+**Hours worked:** 1.5
+**Shipped today:**
+- Verified live Vercel production deployment across `/`, `/embed`, `/widget.js`, `/icon.svg`, and `/api/og` (`HTTP 200` on all 5 routes) and ran live Mobile Lighthouse audits scoring **94 Performance / 100 Accessibility / 100 Best Practices / 100 SEO** on `/` and **87 / 100 / 100 / 100** on `/embed`.
+- Captured 4 crisp live screenshots (`docs/screenshots/01-audit-studio-desktop.png` through `04-mobile-responsive.png`) across desktop, waterfall/Top-3 table, `/embed`, and `390px` mobile views.
+- Fixed a visual flex-wrapping micro-bug caught during screenshot inspection in `ResultsLedger.tsx` so each per-line card keeps its `Line Savings` pill flush top-right on desktop (`sm:flex-row`) with non-wrapping numeric columns.
+- Wrote `RETRO.md` answering all 5 retrospective prompts (164–198 words per section, grounded in verified bug diagnostics and prompt evolution) and finalized `README.md` with live metrics, screenshots, and updated documentation links.
+**Learned:** Visually inspecting real screenshots caught a `flex-wrap` layout wrap in `ResultsLedger.tsx` (`Line Savings` dropping below the model description) that unit tests and Lighthouse never catch.
+**Stuck on:** Final human-only submission items remaining outside code: conducting/recording the 3 genuine LLM-user interviews (`CUSTOMER_CONVERSATIONS.md` + 1 real feedback tweak), attaching the demo walkthrough video URL to `README.md`, and optionally rotating previously pasted keys.
+**Tomorrow:** Final submission before 11:59 PM IST after recording customer interviews and the demo video.

@@ -3,15 +3,16 @@
 **MeterCheck** is a zero-login web calculator built for **Meterline** (fictional assignment company) that helps startup founders and engineering leads audit their monthly LLM API spend in under a minute. Visitors describe their AI workloads in plain English or fill out a multi-line form, and receive a verifiable, non-double-counted savings breakdown across model tiers, prompt caching, 24-hour batching, complexity routing, and Meterline's committed-use capacity.
 
 - **Repository:** https://github.com/pravin1808/MeterCheck-LLM-API-Cost-Audit-Savings-Ledger
-- **Live Deployed URL:** https://metercheck-eta.vercel.app/ (verified sending domain: `meterchec.me`)
+- **Live Deployed URL:** https://www.meterchec.me/ (Vercel URL: https://metercheck-eta.vercel.app/ · sending domain: `meterchec.me`)
+- **Demo Walkthrough Video:** https://drive.google.com/file/d/1Q-DA6DSgiM4dyo9QNt4_8TPkI71DVBXF/view?usp=sharing
 
 ---
 
 ## Screenshots & Demo Video
 
-- **Live Deployed App:** https://metercheck-eta.vercel.app/
+- **Live Deployed App:** https://www.meterchec.me/ (alias: https://metercheck-eta.vercel.app/)
+- **Demo Video (Silent Walkthrough, 1m 20s):** [Watch on Google Drive](https://drive.google.com/file/d/1Q-DA6DSgiM4dyo9QNt4_8TPkI71DVBXF/view?usp=sharing)
 - **Verified Live Mobile Lighthouse (`2026-12-17`):** Performance **94** · Accessibility **100** · Best Practices **100** · SEO **100**
-- **Demo Walkthrough Video:** *Pending final 60–90s Loom / screen recording link prior to Google Form submission.*
 
 ### 1. Desktop Audit Studio & Cost Ledger
 ![Desktop Audit Studio and Cost Ledger](docs/screenshots/01-audit-studio-desktop.png)
